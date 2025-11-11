@@ -1,0 +1,16 @@
+{
+    "name": "foco-total",
+    "private": true,
+    "workspaces": [
+        "src/backend",
+        "src/frontend"
+    ],
+    "scripts": {
+        "dev:back": "npm run dev --workspace backend",
+        "dev:front": "npm run dev --workspace frontend",
+        "dev": "concurrently -n BACKEND,FRONTEND -c green,cyan \"npm run dev:back\" \"npm run dev:front\""
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1"
+    }
+}
