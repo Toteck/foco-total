@@ -1,4 +1,3 @@
-```md
 # 🕒 Foco Total — Módulo de Agendamento e Gestão de Tarefas
 
 Este projeto faz parte do **Módulo de Agendamento e Gestão de Tarefas**, desenvolvido em uma estrutura **monorepositório (monorepo)** que integra o **backend (Express.js)** e o **frontend (Next.js)** dentro de um único repositório.
@@ -7,14 +6,13 @@ Este projeto faz parte do **Módulo de Agendamento e Gestão de Tarefas**, desen
 
 ## 📂 Estrutura do Projeto
 
-```
-
 foco-total/
-└── src/
-├── backend/   → API com Express.js
-└── frontend/  → Interface com Next.js
 
-````
+└── src/
+
+├── backend/   → API com Express.js
+
+└── frontend/  → Interface com Next.js
 
 ### 🧠 O que é um monorepo?
 Um **monorepo** é um único repositório que contém múltiplos projetos relacionados.  
@@ -86,14 +84,13 @@ Para referência, existe um modelo chamado `.env.example`.
 
 Exemplo:
 
-```
+
 # Backend
 PORT=3000
 DB_URL=postgres://user:senha@localhost:5432/focototal
 
 # Frontend
 NEXT_PUBLIC_API_URL=http://localhost:3000
-```
 
 ---
 
@@ -125,9 +122,4 @@ NEXT_PUBLIC_API_URL=http://localhost:3000
 📄 **Licença**
 Este projeto é de uso interno e faz parte do módulo de desenvolvimento do sistema **Foco Total**.
 
-```
-
 ---
-
-Quer que eu adicione uma seção no final explicando **como contribuir (branches, commits, PRs etc.)**, caso o time vá trabalhar colaborativamente no mesmo repo? Isso ajuda a padronizar o fluxo de commits logo de início.
-```
