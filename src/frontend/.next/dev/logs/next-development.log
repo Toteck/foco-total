@@ -1,1 +1,72 @@
-[00:00:08.306] Server  LOG      ✓ Ready in 5.9s
+[00:00:02.846] Server  LOG      ✓ Ready in 2s
+[00:00:05.946] Server  LOG      ○ Compiling /_not-found/page ...
+[00:00:08.146] Browser ERROR   uncaughtError: Error: ./src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: C:\Users\Carlos\Desktop\foco-total\foco-total\src\frontend\src\app\globals.css:1:1: Cannot apply unknown utility class `border-border`
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (C:\Users\Carlos\Desktop\foco-total\foco-total\node_modules\@tailwindcss\postcss\dist\index.js:10:6912)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23)]
+
+Import trace:
+  Client Component Browser:
+    ./src/frontend/src/app/globals.css [Client Component Browser]
+    ./src/frontend/src/app/layout.tsx [Server Component]
+
+
+[00:00:08.345] Browser ERROR   ./src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: C:\Users\Carlos\Desktop\foco-total\foco-total\src\frontend\src\app\globals.css:1:1: Cannot apply unknown utility class `border-border`
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (C:\Users\Carlos\Desktop\foco-total\foco-total\node_modules\@tailwindcss\postcss\dist\index.js:10:6912)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23)]
+
+Import trace:
+  Client Component Browser:
+    ./src/frontend/src/app/globals.css [Client Component Browser]
+    ./src/frontend/src/app/layout.tsx [Server Component]
+[00:00:08.345] Browser ERROR   ./src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: C:\Users\Carlos\Desktop\foco-total\foco-total\src\frontend\src\app\globals.css:1:1: Cannot apply unknown utility class `border-border`
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (C:\Users\Carlos\Desktop\foco-total\foco-total\node_modules\@tailwindcss\postcss\dist\index.js:10:6912)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23)]
+
+Import trace:
+  Client Component Browser:
+    ./src/frontend/src/app/globals.css [Client Component Browser]
+    ./src/frontend/src/app/layout.tsx [Server Component]
+[00:02:30.282] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:34.757] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:42.574] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:55.008] Server  LOG      ✓ Compiled in 59ms
+[00:02:55.114] Browser ERROR   ./src/frontend/src/app/page.tsx:8:16
+Parsing ecmascript source code failed
+   6 |     <div>
+   7 |       <h1>Welcome to the Home Page</h1>
+>  8 |       LoginForm>
+     |                ^
+   9 |     </div>
+  10 |   )
+  11 | }
+
+Unexpected token. Did you mean `{'>'}` or `&gt;`?
+
+Import traces:
+  Client Component Browser:
+    ./src/frontend/src/app/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/app/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/page.tsx [Server Component]
+[00:02:57.285] Server  LOG      ✓ Compiled in 1044ms
+[00:03:22.634] Server  LOG      ✓ Compiled in 69ms
