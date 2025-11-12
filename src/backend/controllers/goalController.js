@@ -1,0 +1,182 @@
+const { PrismaClient } = require('@prisma/client');
+
+// Criar instância do Prisma com tratamento de erro
+const prisma = new PrismaClient({
+  log: ['error', 'warn'],
+});
+
+// Testar conexão ao inicializar
+prisma.$connect()
+  .then(() => console.log('✅ Prisma conectado (Goals)'))
+  .catch((err) => {
+    console.error('❌ Erro ao conectar Prisma (Goals):', err.message);
+    console.error('💡 Verifique se o PostgreSQL está rodando e as credenciais no .env');
+  });
+
+// GET /goals - Listar todas as metas
+const getGoals = async (req, res) => {
+  const { userId } = req.query;
+  
+  const goals = await prisma.goal.findMany({
+    where: userId ? { userId } : {},
+    include: {
+      user: {
+        select: { id: true, name: true, email: true }
+      }
+    },
+    orderBy: { createdAt: 'desc' }
+  });
+  
+  res.json(goals);
+};
+
+// GET /goals/:id - Buscar meta por ID
+const getGoalById = async (req, res) => {
+  const { id } = req.params;
+  
+  const goal = await prisma.goal.findUnique({
+    where: { id },
+    include: {
+      user: {
+        select: { id: true, name: true, email: true }
+      }
+    }
+  });
+  
+  if (!goal) {
+    return res.status(404).json({ error: 'Meta não encontrada' });
+  }
+  
+  res.json(goal);
+};
+
+// POST /goals - Criar nova meta
+const createGoal = async (req, res) => {
+  const { title, description, target, deadline, userId } = req.body;
+  
+  // Validações
+  if (!title || title.trim() === '') {
+    return res.status(400).json({ error: 'O campo "title" é obrigatório e não pode estar vazio' });
+  }
+  
+  if (!userId || userId.trim() === '') {
+    return res.status(400).json({ error: 'O campo "userId" é obrigatório' });
+  }
+  
+  if (target !== undefined && target !== null) {
+    const targetNum = parseInt(target);
+    if (isNaN(targetNum) || targetNum < 0) {
+      return res.status(400).json({ error: 'O campo "target" deve ser um número positivo' });
+    }
+  }
+  
+  if (deadline && isNaN(Date.parse(deadline))) {
+    return res.status(400).json({ error: 'O campo "deadline" deve ser uma data válida no formato ISO 8601' });
+  }
+  
+  // Verificar se o usuário existe
+  const userExists = await prisma.user.findUnique({ where: { id: userId } });
+  if (!userExists) {
+    return res.status(404).json({ error: 'Usuário não encontrado' });
+  }
+  
+  const goal = await prisma.goal.create({
+    data: {
+      title: title.trim(),
+      description: description ? description.trim() : null,
+      target: target ? parseInt(target) : 0,
+      deadline: deadline ? new Date(deadline) : null,
+      userId
+    },
+    include: {
+      user: {
+        select: { id: true, name: true, email: true }
+      }
+    }
+  });
+  
+  res.status(201).json(goal);
+};
+
+// PATCH /goals/:id - Atualizar meta
+const updateGoal = async (req, res) => {
+  const { id } = req.params;
+  const { title, description, target, current, deadline, completed } = req.body;
+  
+  // Validações
+  if (title !== undefined && (title === '' || (typeof title === 'string' && title.trim() === ''))) {
+    return res.status(400).json({ error: 'O campo "title" não pode estar vazio' });
+  }
+  
+  if (target !== undefined && target !== null) {
+    const targetNum = parseInt(target);
+    if (isNaN(targetNum) || targetNum < 0) {
+      return res.status(400).json({ error: 'O campo "target" deve ser um número positivo' });
+    }
+  }
+  
+  if (current !== undefined && current !== null) {
+    const currentNum = parseInt(current);
+    if (isNaN(currentNum) || currentNum < 0) {
+      return res.status(400).json({ error: 'O campo "current" deve ser um número positivo' });
+    }
+  }
+  
+  if (deadline !== undefined && deadline !== null && deadline !== '' && isNaN(Date.parse(deadline))) {
+    return res.status(400).json({ error: 'O campo "deadline" deve ser uma data válida no formato ISO 8601' });
+  }
+  
+  if (completed !== undefined && typeof completed !== 'boolean') {
+    return res.status(400).json({ error: 'O campo "completed" deve ser um valor booleano' });
+  }
+  
+  // Verificar se a meta existe
+  const goalExists = await prisma.goal.findUnique({ where: { id } });
+  if (!goalExists) {
+    return res.status(404).json({ error: 'Meta não encontrada' });
+  }
+  
+  const goal = await prisma.goal.update({
+    where: { id },
+    data: {
+      ...(title && { title: title.trim() }),
+      ...(description !== undefined && { description: description ? description.trim() : null }),
+      ...(target !== undefined && { target: parseInt(target) }),
+      ...(current !== undefined && { current: parseInt(current) }),
+      ...(deadline !== undefined && { deadline: deadline ? new Date(deadline) : null }),
+      ...(completed !== undefined && { completed })
+    },
+    include: {
+      user: {
+        select: { id: true, name: true, email: true }
+      }
+    }
+  });
+  
+  res.json(goal);
+};
+
+// DELETE /goals/:id - Excluir meta
+const deleteGoal = async (req, res) => {
+  const { id } = req.params;
+  
+  // Verificar se a meta existe
+  const goalExists = await prisma.goal.findUnique({ where: { id } });
+  if (!goalExists) {
+    return res.status(404).json({ error: 'Meta não encontrada' });
+  }
+  
+  await prisma.goal.delete({
+    where: { id }
+  });
+  
+  res.status(204).send();
+};
+
+module.exports = {
+  getGoals,
+  getGoalById,
+  createGoal,
+  updateGoal,
+  deleteGoal
+};

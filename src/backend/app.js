@@ -9,7 +9,8 @@ var cors = require('cors');
 // Importar rotas
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
-// Adicionar depois: var tasksRouter = require('./routes/tasks');
+var tasksRouter = require('./routes/tasks');
+var goalsRouter = require('./routes/goals');
 
 var app = express();
 console.log('✅ App carregado com sucesso');
@@ -35,7 +36,8 @@ app.get('/health', (req, res) => {
 // Rotas da API
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-// app.use('/api/tasks', tasksRouter); // Adicionar quando criar
+app.use('/api/tasks', tasksRouter);
+app.use('/api/goals', goalsRouter);
 
 // Catch 404 and forward to error handler
 app.use(function (req, res, next) {

@@ -1,0 +1,27 @@
+const express = require('express');
+const router = express.Router();
+const asyncHandler = require('../middlewares/asyncHandler');
+const {
+  getGoals,
+  getGoalById,
+  createGoal,
+  updateGoal,
+  deleteGoal
+} = require('../controllers/goalController');
+
+// GET /goals - Listar todas as metas (com filtro opcional por userId)
+router.get('/', asyncHandler(getGoals));
+
+// GET /goals/:id - Buscar meta específica por ID
+router.get('/:id', asyncHandler(getGoalById));
+
+// POST /goals - Criar nova meta
+router.post('/', asyncHandler(createGoal));
+
+// PATCH /goals/:id - Atualizar meta existente
+router.patch('/:id', asyncHandler(updateGoal));
+
+// DELETE /goals/:id - Excluir meta
+router.delete('/:id', asyncHandler(deleteGoal));
+
+module.exports = router;
