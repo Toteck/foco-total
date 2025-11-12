@@ -34,10 +34,15 @@ model Task {
   // Relacionamento com usuário
   userId      String
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relacionamento OPCIONAL com meta
+  goalId      String?
+  goal        Goal?     @relation(fields: [goalId], references: [id], onDelete: SetNull)
 
   @@map("tasks")
   @@index([userId])
   @@index([status])
+  @@index([goalId])
 }
 
 // MODELO DE META (Goal) - OPCIONAL
@@ -56,6 +61,9 @@ model Goal {
   // Relacionamento com usuário
   userId      String
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relacionamento com tarefas (uma meta pode ter várias tarefas)
+  tasks       Task[]
 
   @@map("goals")
   @@index([userId])
