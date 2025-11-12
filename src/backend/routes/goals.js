@@ -6,11 +6,15 @@ const {
   getGoalById,
   createGoal,
   updateGoal,
-  deleteGoal
+  deleteGoal,
+  getGoalTasks
 } = require('../controllers/goalController');
 
 // GET /goals - Listar todas as metas (com filtro opcional por userId)
 router.get('/', asyncHandler(getGoals));
+
+// GET /goals/:id/tasks - Listar tarefas de uma meta específica (ANTES de /:id)
+router.get('/:id/tasks', asyncHandler(getGoalTasks));
 
 // GET /goals/:id - Buscar meta específica por ID
 router.get('/:id', asyncHandler(getGoalById));

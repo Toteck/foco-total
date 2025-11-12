@@ -15,26 +15,32 @@ prisma.$connect()
 
 // GET /tasks - Listar todas as tarefas
 const getTasks = async (req, res) => {
-  const { userId, status } = req.query;
-  
+  const { userId, status, goalId } = req.query;
+
   // Validar status se fornecido
   if (status && !['PENDING', 'COMPLETED'].includes(status)) {
     return res.status(400).json({ error: 'O campo "status" deve ser "PENDING" ou "COMPLETED"' });
   }
-  
+
+  // Montar filtro de forma robusta
+  const where = {};
+  if (typeof userId === 'string' && userId.trim() !== '') where.userId = userId;
+  if (typeof status === 'string' && status.trim() !== '') where.status = status;
+  if (typeof goalId === 'string' && goalId.trim() !== '') where.goalId = goalId;
+
   const tasks = await prisma.task.findMany({
-    where: {
-      ...(userId && { userId }),
-      ...(status && { status })
-    },
+    where,
     include: {
       user: {
         select: { id: true, name: true, email: true }
+      },
+      goal: {
+        select: { id: true, title: true }
       }
     },
     orderBy: { createdAt: 'desc' }
   });
-  
+
   res.json(tasks);
 };
 
@@ -47,6 +53,9 @@ const getTaskById = async (req, res) => {
     include: {
       user: {
         select: { id: true, name: true, email: true }
+      },
+      goal: {
+        select: { id: true, title: true }
       }
     }
   });
@@ -60,7 +69,7 @@ const getTaskById = async (req, res) => {
 
 // POST /tasks - Criar nova tarefa
 const createTask = async (req, res) => {
-  const { title, description, status, dueDate, userId } = req.body;
+  const { title, description, status, dueDate, userId, goalId } = req.body;
   
   // Validações
   if (!title || title.trim() === '') {
@@ -85,17 +94,29 @@ const createTask = async (req, res) => {
     return res.status(404).json({ error: 'Usuário não encontrado' });
   }
   
+  // Verificar se a meta existe (se goalId foi fornecido)
+  if (goalId) {
+    const goalExists = await prisma.goal.findUnique({ where: { id: goalId } });
+    if (!goalExists) {
+      return res.status(404).json({ error: 'Meta não encontrada' });
+    }
+  }
+  
   const task = await prisma.task.create({
     data: {
       title: title.trim(),
       description: description ? description.trim() : null,
       status: status || 'PENDING',
       dueDate: dueDate ? new Date(dueDate) : null,
-      userId
+      userId,
+      goalId: goalId || null
     },
     include: {
       user: {
         select: { id: true, name: true, email: true }
+      },
+      goal: {
+        select: { id: true, title: true }
       }
     }
   });
@@ -106,7 +127,7 @@ const createTask = async (req, res) => {
 // PATCH /tasks/:id - Atualizar tarefa
 const updateTask = async (req, res) => {
   const { id } = req.params;
-  const { title, description, status, dueDate } = req.body;
+  const { title, description, status, dueDate, goalId } = req.body;
   
   // Validações
   if (title !== undefined && (title === '' || (typeof title === 'string' && title.trim() === ''))) {
@@ -127,17 +148,31 @@ const updateTask = async (req, res) => {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
   }
   
+  // Verificar se a meta existe (se goalId foi fornecido e não é null)
+  if (goalId !== undefined && goalId !== null) {
+    const goalExists = await prisma.goal.findUnique({ where: { id: goalId } });
+    if (!goalExists) {
+      return res.status(404).json({ error: 'Meta não encontrada' });
+    }
+  }
+  
+  // Preparar dados para atualização
+  const updateData = {};
+  if (title) updateData.title = title.trim();
+  if (description !== undefined) updateData.description = description ? description.trim() : null;
+  if (status) updateData.status = status;
+  if (dueDate !== undefined) updateData.dueDate = dueDate ? new Date(dueDate) : null;
+  if (goalId !== undefined) updateData.goalId = goalId; // Permite null explicitamente
+  
   const task = await prisma.task.update({
     where: { id },
-    data: {
-      ...(title && { title: title.trim() }),
-      ...(description !== undefined && { description: description ? description.trim() : null }),
-      ...(status && { status }),
-      ...(dueDate !== undefined && { dueDate: dueDate ? new Date(dueDate) : null })
-    },
+    data: updateData,
     include: {
       user: {
         select: { id: true, name: true, email: true }
+      },
+      goal: {
+        select: { id: true, title: true }
       }
     }
   });

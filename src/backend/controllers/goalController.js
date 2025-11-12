@@ -16,18 +16,26 @@ prisma.$connect()
 // GET /goals - Listar todas as metas
 const getGoals = async (req, res) => {
   const { userId } = req.query;
-  
+
+  const where = {};
+  if (typeof userId === 'string' && userId.trim() !== '') where.userId = userId;
+
   const goals = await prisma.goal.findMany({
-    where: userId ? { userId } : {},
+    where,
     include: {
       user: {
         select: { id: true, name: true, email: true }
+      },
+      tasks: {
+        select: { id: true, title: true, status: true, goalId: true }
       }
     },
     orderBy: { createdAt: 'desc' }
   });
-  
-  res.json(goals);
+
+  // Garantir que sempre haja a propriedade tasks (mesmo vazia)
+  const normalized = goals.map(g => ({ ...g, tasks: g.tasks || [] }));
+  res.json(normalized);
 };
 
 // GET /goals/:id - Buscar meta por ID
@@ -39,6 +47,9 @@ const getGoalById = async (req, res) => {
     include: {
       user: {
         select: { id: true, name: true, email: true }
+      },
+      tasks: {
+        select: { id: true, title: true, status: true, createdAt: true, goalId: true }
       }
     }
   });
@@ -173,10 +184,34 @@ const deleteGoal = async (req, res) => {
   res.status(204).send();
 };
 
+// GET /goals/:id/tasks - Listar tarefas de uma meta específica
+const getGoalTasks = async (req, res) => {
+  const { id } = req.params;
+  
+  // Verificar se a meta existe
+  const goalExists = await prisma.goal.findUnique({ where: { id } });
+  if (!goalExists) {
+    return res.status(404).json({ error: 'Meta não encontrada' });
+  }
+  
+  const tasks = await prisma.task.findMany({
+    where: { goalId: id },
+    include: {
+      user: {
+        select: { id: true, name: true, email: true }
+      }
+    },
+    orderBy: { createdAt: 'desc' }
+  });
+  
+  res.json(tasks);
+};
+
 module.exports = {
   getGoals,
   getGoalById,
   createGoal,
   updateGoal,
-  deleteGoal
+  deleteGoal,
+  getGoalTasks
 };
