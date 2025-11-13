@@ -95,7 +95,7 @@ export default function LoginPage() {
             </Button>
 
             <div className="text-center">
-              <a href="#" className="text-xs text-teal-900 hover:underline font-medium">
+              <a href="/cadastrar" className="text-xs text-teal-900 hover:underline font-medium">
                 Criar conta
               </a>
             </div>

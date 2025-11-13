@@ -1,8 +1,17 @@
 'use client';
 
 import React, { createContext, useContext, useState } from 'react';
-import { Menu, User, Sun, Moon, Home, LayoutDashboard, Settings, LogOut, X, CheckSquare } from 'lucide-react';
+import { Menu, User, Sun, Moon, Home, LayoutDashboard, Settings, LogOut, X, CheckSquare, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 // Contexto para o tema
 const ThemeContext = createContext({
@@ -19,6 +28,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleDarkMode = () => setDarkMode(!darkMode);
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
+
+  // Dados do usuário (você pode substituir por dados reais)
+  const userProfile = {
+    name: 'João Silva',
+    email: 'joao.silva@email.com',
+    phone: '+55 (85) 99999-9999',
+    role: 'Administrador',
+  };
+
+  const handleLogout = () => {
+    // Adicione aqui a lógica de logout
+    console.log('Logout realizado');
+    // Redirecionar para login, limpar sessão, etc.
+  };
 
   const menuItems = [
     { icon: Home, label: 'Home', href: '/' },
@@ -112,13 +135,71 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               >
                 {darkMode ? <Sun size={20} /> : <Moon size={20} />}
               </Button>
-              <Button 
-                variant="secondary" 
-                size="icon" 
-                className="w-10 h-10 bg-teal-700 hover:bg-teal-600 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full"
-              >
-                <User className="text-white" size={20} />
-              </Button>
+              
+              {/* Dropdown de Perfil */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="secondary" 
+                    size="icon" 
+                    className="w-10 h-10 bg-teal-700 hover:bg-teal-600 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full"
+                  >
+                    <User className="text-white" size={20} />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-64 bg-white dark:bg-gray-800 border-teal-200 dark:border-gray-700">
+                  {/* Header do Perfil */}
+                  <div className="flex items-center gap-3 p-3 border-b border-teal-200 dark:border-gray-700">
+                    <Avatar className="h-12 w-12 bg-teal-600 dark:bg-teal-700">
+                      <AvatarFallback className="text-white font-bold">
+                        {userProfile.name.split(' ').map(n => n[0]).join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-teal-900 dark:text-teal-400 truncate">
+                        {userProfile.name}
+                      </p>
+                      <p className="text-xs text-teal-700 dark:text-teal-500 truncate">
+                        {userProfile.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  <DropdownMenuLabel className="text-xs text-teal-700 dark:text-teal-500">
+                    Informações
+                  </DropdownMenuLabel>
+                  
+                  <DropdownMenuItem className="cursor-default focus:bg-transparent">
+                    <Mail className="mr-2 h-4 w-4 text-teal-600 dark:text-teal-500" />
+                    <div className="flex flex-col">
+                      <span className="text-xs text-teal-700 dark:text-teal-500">Email</span>
+                      <span className="text-sm font-medium text-teal-900 dark:text-teal-400 truncate">
+                        {userProfile.email}
+                      </span>
+                    </div>
+                  </DropdownMenuItem>
+                  
+                  <DropdownMenuItem className="cursor-default focus:bg-transparent">
+                    <Phone className="mr-2 h-4 w-4 text-teal-600 dark:text-teal-500" />
+                    <div className="flex flex-col">
+                      <span className="text-xs text-teal-700 dark:text-teal-500">Telefone</span>
+                      <span className="text-sm font-medium text-teal-900 dark:text-teal-400">
+                        {userProfile.phone}
+                      </span>
+                    </div>
+                  </DropdownMenuItem>
+
+                  <DropdownMenuSeparator className="bg-teal-200 dark:bg-gray-700" />
+                  
+                  <DropdownMenuItem 
+                    onClick={handleLogout}
+                    className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-900/20"
+                  >
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span className="font-medium"><a href="/login">Sair da Conta</a></span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </header>
 

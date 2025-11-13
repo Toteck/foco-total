@@ -842,3 +842,1403 @@ All exports of the module are statically known (It doesn't have dynamic exports)
 [00:35:51.754] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [00:35:54.283] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [00:35:56.757] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:31.838] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:47.329] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:55.595] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:08.327] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:13.476] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:19.208] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:22.157] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:24.935] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:27.479] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:44:58.569] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:44:58.583] Server  LOG      ✓ Compiled in 182ms
+[00:44:59.373] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:45:11.500] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:45:11.599] Server  LOG      ✓ Compiled in 75ms
+[00:45:12.262] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:45:44.354] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:45:44.388] Server  LOG      ✓ Compiled in 1544ms
+[00:45:45.515] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:45:56.266] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:45:56.284] Server  LOG      ✓ Compiled in 141ms
+[00:45:56.708] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:45:59.243] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:45:59.342] Server  LOG      ✓ Compiled in 223ms
+[00:46:00.021] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:46:05.869] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:46:05.968] Server  LOG      ✓ Compiled in 527ms
+[00:46:06.805] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:46:12.360] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:46:12.388] Server  LOG      ✓ Compiled in 73ms
+[00:46:13.053] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:46:17.251] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:46:17.356] Server  LOG      ✓ Compiled in 221ms
+[00:46:18.087] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:49:40.179] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.191] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.203] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.213] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.225] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.241] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.250] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.259] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.274] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.287] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.294] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.302] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.315] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import traces:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.331] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import traces:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.342] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import traces:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.352] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import traces:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.357] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import traces:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.366] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import traces:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component Browser]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/frontend/src/components/ThemeProvider.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Client Component SSR]
+    ./src/frontend/src/app/tarefas/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.377] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.386] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.392] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.397] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.402] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.409] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.416] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.423] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.463] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.504] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.531] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.556] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.593] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.605] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.622] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.638] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.686] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.702] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.721] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.729] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.737] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.745] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.756] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.766] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.777] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.784] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.794] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.803] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.811] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.819] Server  ERROR    ⨯ ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:49:40.824] Server  LOG      ✓ Compiled in 342ms
+[00:49:41.484] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:04.451] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:24.454] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:24.454] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:24.454] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:25.458] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:25.458] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:25.458] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:26.454] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:26.454] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:27.452] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:13:1
+Module not found: Can't resolve '@/components/ui/avatar'
+  11 |   DialogFooter,
+  12 | } from '@/components/ui/dialog';
+> 13 | import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | // Contexto para o tema
+  16 | const ThemeContext = createContext({
+
+Import map: aliased to relative './src/components/ui/avatar' inside of [project]/src/frontend
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:50:29.932] Server  LOG      ✓ Compiled in 446ms
+[00:50:30.536] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:50:31.608] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:51:07.765] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:51:07.766] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+[00:52:36.583] Server  LOG      ✓ Compiled in 439ms
+[00:52:36.799] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:52:37.913] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:52:43.146] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:52:55.300] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:52:58.115] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:01.592] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:04.755] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:19.123] Browser LOG     Logout realizado
+[00:53:40.381] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:40.387] Server  LOG      ✓ Compiled in 93ms
+[00:53:41.692] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:42.622] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:42.654] Server  LOG      ✓ Compiled in 87ms
+[00:53:43.543] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:44.130] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:44.148] Server  LOG      ✓ Compiled in 198ms
+[00:53:45.035] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:51.856] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:51.957] Server  LOG      ✓ Compiled in 97ms
+[00:53:52.971] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:54.484] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:54.512] Server  LOG      ✓ Compiled in 86ms
+[00:53:55.284] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:56.305] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:56.334] Server  LOG      ✓ Compiled in 81ms
+[00:53:57.116] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:53:58.417] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:53:58.422] Server  LOG      ✓ Compiled in 78ms
+[00:53:58.852] Server  ERROR    ⨯ ReferenceError: Link is not defined
+[00:53:59.340] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:00.451] Browser ERROR   uncaughtError: ReferenceError: Link is not defined
+[00:54:05.162] Server  LOG      ✓ Compiled in 169ms
+[00:54:05.169] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:54:05.170] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:05.171] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:54:05.504] Server  ERROR    ⨯ ReferenceError: Link is not defined
+[00:54:05.808] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:06.454] Browser ERROR   uncaughtError: ReferenceError: Link is not defined
+[00:54:12.928] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:54:12.929] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:12.930] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:54:12.958] Server  LOG      ✓ Compiled in 72ms
+[00:54:13.608] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:15.175] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:15.187] Server  LOG      ✓ Compiled in 157ms
+[00:54:16.203] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:16.491] Server  LOG      ✓ Compiled in 153ms
+[00:54:16.521] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:17.504] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:17.760] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:17.852] Server  LOG      ✓ Compiled in 86ms
+[00:54:18.512] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:25.003] Server  LOG      ✓ Compiled in 85ms
+[00:54:25.458] Browser ERROR   ./src/frontend/src/components/ThemeProvider.tsx:199:82
+Parsing ecmascript source code failed
+  197 |                   >
+  198 |                     <LogOut className="mr-2 h-4 w-4" />
+> 199 |                     <span className="font-medium"><a href="">Sair da Conta</span>
+      |                                                                                  ^
+> 200 |                   </DropdownMenuItem>
+      | ^^^^^^^^^^^^^^^^^^^
+  201 |                 </DropdownMenuContent>
+  202 |               </DropdownMenu>
+  203 |             </div>
+
+Expected '</', got 'jsx text (
+                  )'
+
+Import trace:
+  Server Component:
+    ./src/frontend/src/components/ThemeProvider.tsx
+    ./src/frontend/src/app/layout.tsx
+[00:54:28.102] Server  LOG      ✓ Compiled in 115ms
+[00:54:28.219] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:29.211] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:32.190] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:32.220] Server  LOG      ✓ Compiled in 88ms
+[00:54:32.922] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:36.733] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:54:36.741] Server  LOG      ✓ Compiled in 150ms
+[00:54:37.385] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:39.744] Browser LOG     Logout realizado
+[00:54:40.729] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:54:48.059] Browser LOG     Logout realizado
+[00:54:52.041] Browser LOG     Login: {"email":"jcavalcanti008@gmail.com","password":"12345car"}
+[00:55:23.931] Server  LOG      ✓ Compiled in 74ms
+[00:55:31.354] Server  LOG      ✓ Compiled in 81ms
+[00:55:33.159] Server  LOG      ✓ Compiled in 75ms
+[00:55:36.893] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:55:42.230] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:55:47.083] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:56:03.328] Server  LOG      ✓ Compiled in 177ms
+[00:56:06.305] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:56:11.086] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

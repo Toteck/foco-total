@@ -149,7 +149,7 @@ export default function CadastroPage() {
             </Button>
 
             <div className="text-center">
-              <a href="" className="text-xs text-teal-900 hover:underline font-medium">
+              <a href="/login" className="text-xs text-teal-900 hover:underline font-medium">
                 Já tem uma conta? Entrar
               </a>
             </div>

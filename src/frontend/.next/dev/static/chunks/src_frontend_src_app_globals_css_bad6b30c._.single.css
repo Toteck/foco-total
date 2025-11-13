@@ -66,8 +66,11 @@
   :root, :host {
     --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --color-red-50: #fef2f2;
     --color-red-400: #ff6568;
     --color-red-600: #e40014;
+    --color-red-700: #bf000f;
+    --color-red-800: #9f0712;
     --color-red-900: #82181a;
     --color-amber-100: #fef3c6;
     --color-amber-400: #fcbb00;
@@ -99,6 +102,7 @@
     --color-white: #fff;
     --spacing: .25rem;
     --container-sm: 24rem;
+    --container-md: 28rem;
     --container-lg: 32rem;
     --container-2xl: 42rem;
     --text-xs: .75rem;
@@ -134,8 +138,11 @@
 
   @supports (color: lab(0% 0 0)) {
     :root, :host {
+      --color-red-50: lab(96.5005% 4.18511 1.52329);
       --color-red-400: lab(63.7053% 60.7449 31.3109);
       --color-red-600: lab(48.4493% 77.4328 61.5452);
+      --color-red-700: lab(40.4273% 67.2623 53.7441);
+      --color-red-800: lab(33.7174% 55.8993 41.0293);
       --color-red-900: lab(28.5139% 44.5539 29.0463);
       --color-amber-100: lab(95.916% -1.2165 23.111);
       --color-amber-400: lab(80.1641% 16.6016 99.2089);
@@ -576,6 +583,10 @@
     field-sizing: content;
   }
 
+  .aspect-square {
+    aspect-ratio: 1;
+  }
+
   .size-2 {
     width: calc(var(--spacing) * 2);
     height: calc(var(--spacing) * 2);
@@ -606,6 +617,11 @@
     height: calc(var(--spacing) * 10);
   }
 
+  .size-full {
+    width: 100%;
+    height: 100%;
+  }
+
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -628,6 +644,10 @@
 
   .h-12 {
     height: calc(var(--spacing) * 12);
+  }
+
+  .h-24 {
+    height: calc(var(--spacing) * 24);
   }
 
   .h-\[calc\(100vh-73px\)\] {
@@ -682,6 +702,10 @@
     width: calc(var(--spacing) * 12);
   }
 
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+
   .w-56 {
     width: calc(var(--spacing) * 56);
   }
@@ -708,6 +732,10 @@
 
   .max-w-\[calc\(100\%-2rem\)\] {
     max-width: calc(100% - 2rem);
+  }
+
+  .max-w-md {
+    max-width: var(--container-md);
   }
 
   .max-w-sm {
@@ -883,12 +911,24 @@
     margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
   }
 
+  :where(.space-y-6 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   .self-start {
     align-self: flex-start;
   }
 
   .justify-self-end {
     justify-self: flex-end;
+  }
+
+  .truncate {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .overflow-auto {
@@ -1045,12 +1085,20 @@
     background-color: var(--color-gray-50);
   }
 
+  .bg-red-600 {
+    background-color: var(--color-red-600);
+  }
+
   .bg-teal-50 {
     background-color: var(--color-teal-50);
   }
 
   .bg-teal-100 {
     background-color: var(--color-teal-100);
+  }
+
+  .bg-teal-200 {
+    background-color: var(--color-teal-200);
   }
 
   .bg-teal-500 {
@@ -1510,6 +1558,18 @@
   }
 
   @media (hover: hover) {
+    .hover\:bg-red-700:hover {
+      background-color: var(--color-red-700);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:bg-red-800:hover {
+      background-color: var(--color-red-800);
+    }
+  }
+
+  @media (hover: hover) {
     .hover\:bg-red-900\/20:hover {
       background-color: #82181a33;
     }
@@ -1590,6 +1650,18 @@
 
   .focus\:border-teal-500:focus {
     border-color: var(--color-teal-500);
+  }
+
+  .focus\:bg-red-50:focus {
+    background-color: var(--color-red-50);
+  }
+
+  .focus\:bg-transparent:focus {
+    background-color: #0000;
+  }
+
+  .focus\:text-red-600:focus {
+    color: var(--color-red-600);
   }
 
   .focus\:ring-2:focus {
@@ -1898,6 +1970,16 @@
   @media (hover: hover) {
     .dark\:hover\:bg-teal-600:where(.dark, .dark *):hover {
       background-color: var(--color-teal-600);
+    }
+  }
+
+  .dark\:focus\:bg-red-900\/20:where(.dark, .dark *):focus {
+    background-color: #82181a33;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:focus\:bg-red-900\/20:where(.dark, .dark *):focus {
+      background-color: color-mix(in oklab, var(--color-red-900) 20%, transparent);
     }
   }
 
