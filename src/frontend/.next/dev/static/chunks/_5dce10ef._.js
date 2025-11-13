@@ -15,12 +15,12 @@ function Home() {
             children: "Welcome to Foco Total"
         }, void 0, false, {
             fileName: "[project]/src/frontend/src/app/page.tsx",
-            lineNumber: 6,
+            lineNumber: 7,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/frontend/src/app/page.tsx",
-        lineNumber: 5,
+        lineNumber: 6,
         columnNumber: 5
     }, this);
 }
