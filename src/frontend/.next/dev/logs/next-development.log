@@ -689,3 +689,156 @@ Import trace:
     ./src/frontend/src/app/layout.tsx [Server Component]
 [00:15:37.993] Server  LOG      ✓ Compiled in 305ms
 [00:18:07.296] Server  LOG      ✓ Compiled in 216ms
+[00:24:10.045] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:10.059] Server  LOG      ✓ Compiled in 65ms
+[00:24:10.898] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:12.437] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:12.764] Server  LOG      ✓ Compiled in 67ms
+[00:24:13.407] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:14.102] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:14.401] Server  LOG      ✓ Compiled in 69ms
+[00:24:14.840] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:16.338] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:16.667] Server  LOG      ✓ Compiled in 106ms
+[00:24:17.031] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:19.539] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:19.551] Server  LOG      ✓ Compiled in 62ms
+[00:24:20.291] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:31.964] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:32.333] Server  LOG      ✓ Compiled in 76ms
+[00:24:32.753] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:44.863] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:45.238] Server  LOG      ✓ Compiled in 67ms
+[00:24:45.631] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:24:57.274] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:24:57.606] Server  LOG      ✓ Compiled in 70ms
+[00:24:57.973] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:25:10.822] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:25:11.147] Server  LOG      ✓ Compiled in 65ms
+[00:25:11.548] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:25:16.684] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:25:16.696] Server  LOG      ✓ Compiled in 63ms
+[00:25:17.523] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:26:12.669] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:26:13.190] Server  LOG      ✓ Compiled in 63ms
+[00:26:13.641] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:26:24.078] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:26:24.090] Server  LOG      ✓ Compiled in 62ms
+[00:26:24.837] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:26:55.373] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:26:55.809] Server  LOG      ✓ Compiled in 69ms
+[00:26:56.195] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:26:57.894] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:26:58.234] Server  LOG      ✓ Compiled in 78ms
+[00:26:58.588] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:00.480] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:00.791] Server  LOG      ✓ Compiled in 128ms
+[00:27:01.235] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:11.622] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:12.044] Server  LOG      ✓ Compiled in 72ms
+[00:27:12.433] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:20.141] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:20.154] Server  LOG      ✓ Compiled in 78ms
+[00:27:21.047] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:21.858] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:21.870] Server  LOG      ✓ Compiled in 62ms
+[00:27:22.536] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:24.665] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:25.052] Server  LOG      ✓ Compiled in 156ms
+[00:27:25.458] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:35.006] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:35.023] Server  LOG      ✓ Compiled in 141ms
+[00:27:35.766] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:44.555] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:44.900] Server  LOG      ✓ Compiled in 63ms
+[00:27:45.227] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:51.563] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:51.574] Server  LOG      ✓ Compiled in 75ms
+[00:27:52.250] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:53.702] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:53.986] Server  LOG      ✓ Compiled in 79ms
+[00:27:54.378] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:27:55.630] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:27:55.648] Server  LOG      ✓ Compiled in 123ms
+[00:27:56.351] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:27.236] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:27.249] Server  LOG      ✓ Compiled in 78ms
+[00:28:27.964] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:35.961] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:36.285] Server  LOG      ✓ Compiled in 67ms
+[00:28:36.823] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:37.909] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:38.208] Server  LOG      ✓ Compiled in 71ms
+[00:28:38.527] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:40.092] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:40.105] Server  LOG      ✓ Compiled in 75ms
+[00:28:40.931] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:42.715] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:42.727] Server  LOG      ✓ Compiled in 58ms
+[00:28:43.461] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:43.944] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:44.347] Server  LOG      ✓ Compiled in 83ms
+[00:28:44.670] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:56.636] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:28:56.982] Server  LOG      ✓ Compiled in 69ms
+[00:28:57.357] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:10.231] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:10.708] Server  LOG      ✓ Compiled in 95ms
+[00:29:11.116] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:11.613] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:12.083] Server  LOG      ✓ Compiled in 63ms
+[00:29:12.419] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:12.962] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:13.353] Server  LOG      ✓ Compiled in 65ms
+[00:29:13.798] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:19.247] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:19.582] Server  LOG      ✓ Compiled in 103ms
+[00:29:19.949] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:29.584] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:29.949] Server  LOG      ✓ Compiled in 67ms
+[00:29:30.347] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:35.876] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:36.300] Server  LOG      ✓ Compiled in 71ms
+[00:29:36.674] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:43.811] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:44.286] Server  LOG      ✓ Compiled in 160ms
+[00:29:44.730] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:51.062] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:29:51.380] Server  LOG      ✓ Compiled in 68ms
+[00:29:51.787] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:05.997] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:30:06.010] Server  LOG      ✓ Compiled in 107ms
+[00:30:06.791] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:23.878] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:30:24.228] Server  LOG      ✓ Compiled in 66ms
+[00:30:24.591] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:25.969] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:30:26.282] Server  LOG      ✓ Compiled in 65ms
+[00:30:26.654] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:27.824] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:30:28.278] Server  LOG      ✓ Compiled in 72ms
+[00:30:28.623] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:33:54.494] Server  LOG      ✓ Compiled in 275ms
+[00:33:55.501] Browser ERROR   ./src/frontend/src/app/layout.tsx:4:1
+Export ThemeProvider doesn't exist in target module
+  2 | import { Geist, Geist_Mono } from "next/font/google";
+  3 | import "./globals.css";
+> 4 | import { ThemeProvider } from '@/components/ThemeProvider'; 
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | const geistSans = Geist({
+  7 |   variable: "--font-geist-sans",
+
+The export ThemeProvider was not found in module [project]/src/frontend/src/components/ThemeProvider.tsx [app-rsc] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+[00:33:56.589] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:33:57.668] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:34:15.217] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:34:40.763] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:35:45.697] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:35:46.191] Server  LOG      ✓ Compiled in 113ms
+[00:35:46.826] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:35:51.754] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:35:54.283] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:35:56.757] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
