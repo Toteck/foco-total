@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { validateEmail, validatePassword } from '@/lib/validations';
+import { validateEmail } from '@/lib/validations';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,7 +23,6 @@ export default function LoginPage() {
     const value = e.target.value;
     setEmail(value);
     
-    // Limpa erro ao digitar
     if (errors.email) {
       setErrors(prev => ({ ...prev, email: undefined }));
     }
@@ -32,7 +32,6 @@ export default function LoginPage() {
     const value = e.target.value;
     setPassword(value);
     
-    // Limpa erro ao digitar
     if (errors.password) {
       setErrors(prev => ({ ...prev, password: undefined }));
     }
@@ -41,13 +40,11 @@ export default function LoginPage() {
   const validateForm = (): boolean => {
     const newErrors: { email?: string; password?: string } = {};
     
-    // Validar email
     const emailValidation = validateEmail(email);
     if (!emailValidation.isValid) {
       newErrors.email = emailValidation.error;
     }
     
-    // Validar senha
     if (password.length === 0) {
       newErrors.password = 'Senha é obrigatória';
     }
@@ -60,7 +57,6 @@ export default function LoginPage() {
     e.preventDefault();
     setErrors({});
     
-    // Validar formulário
     if (!validateForm()) {
       return;
     }
@@ -68,7 +64,7 @@ export default function LoginPage() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('/auth/login', {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -85,14 +81,21 @@ export default function LoginPage() {
         throw new Error(data.message || 'Email ou senha incorretos');
       }
 
-      // Salvar token no localStorage
+      // ✅ Salvar token em COOKIE (não localStorage)
       if (data.token) {
-        localStorage.setItem('token', data.token);
+        Cookies.set('token', data.token, { 
+          expires: 7, // 7 dias
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production'
+        });
+        
+        // Também salvar user no localStorage se precisar
         localStorage.setItem('user', JSON.stringify(data.user));
       }
 
       // Redirecionar para a página principal
       router.push('/tarefas');
+      router.refresh(); // Força refresh para o middleware detectar o cookie
       
     } catch (err: any) {
       setErrors({ general: err.message || 'Erro ao conectar com o servidor' });
