@@ -1,0 +1,940 @@
+[00:00:03.443] Server  LOG      ✓ Ready in 2.6s
+[00:00:06.541] Server  LOG      ○ Compiling /tasks ...
+[00:00:10.668] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:20.549] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:25.679] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:30.778] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:13.262] Server  LOG      ✓ Compiled in 182ms
+[00:40:13.417] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:14.447] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:14.447] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:14.447] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:14.447] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:15.551] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:15.571] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.617] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.659] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.696] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.734] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.772] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.808] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.846] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.887] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.946] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:15.973] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:15.973] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:15.990] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:2
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |  ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+
+./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+
+
+[00:40:16.577] Browser ERROR   uncaughtError: Error: ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+
+
+[00:40:16.811] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:16.811] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:16.811] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:16.811] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:40.440] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:40.440] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:40:44.446] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
+[00:40:44.446] Browser ERROR   ./foco-total/src/frontend/src/app/layout.tsx:22:4
+Parsing ecmascript source code failed
+  20 |   return (
+  21 |     <html lang="pt-BR">
+> 22 | <<<<<<< HEAD
+     |    ^^
+  23 |       <body
+  24 |         className={`${openSans.variable} antialiased`}
+  25 |       >
+
+Expression expected
+[00:41:27.494] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: Unknown word =======
+    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
+    [at Parser.unknownWord (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:595:22)]
+    [at Parser.other (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:437:12)]
+    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:472:16)]
+    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
+    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
+    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
+    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
+    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
+
+Import trace:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
+    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
