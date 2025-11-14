@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const asyncHandler = require('../middlewares/asyncHandler');
+const { protect } = require('../middlewares/authMiddleware');
 const {
   getGoals,
   getGoalById,
@@ -9,6 +10,9 @@ const {
   deleteGoal,
   getGoalTasks
 } = require('../controllers/goalController');
+
+// Aplicar middleware de autenticação a todas as rotas abaixo
+router.use(protect);
 
 // GET /goals - Listar todas as metas (com filtro opcional por userId)
 router.get('/', asyncHandler(getGoals));

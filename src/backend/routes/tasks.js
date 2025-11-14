@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const asyncHandler = require('../middlewares/asyncHandler');
+const { protect } = require('../middlewares/authMiddleware');
 const {
   getTasks,
   getTaskById,
@@ -8,6 +9,9 @@ const {
   updateTask,
   deleteTask
 } = require('../controllers/taskController');
+
+// Aplicar middleware de autenticação a todas as rotas abaixo
+router.use(protect);
 
 // GET /tasks - Listar todas as tarefas (com filtros opcionais)
 router.get('/', asyncHandler(getTasks));
