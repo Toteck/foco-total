@@ -49,7 +49,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const menuItems = [
-    { icon: Home, label: 'Home', href: '/' },
+    { icon: Home, label: 'Home', href: '/home' },
     { icon: CheckSquare, label: 'Tarefas', href: '/tasks' },
     { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
     { icon: Settings, label: 'Configurações', href: '/settings' },

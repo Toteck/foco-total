@@ -83,3 +83,4 @@ small,
   color: var(--color-text-muted);
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
