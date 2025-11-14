@@ -50,9 +50,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const menuItems = [
     { icon: Home, label: 'Home', href: '/' },
-    { icon: CheckSquare, label: 'Tarefas', href: '/tarefas' },
+    { icon: CheckSquare, label: 'Tarefas', href: '/tasks' },
     { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
-    { icon: Settings, label: 'Configurações', href: '/configuracoes' },
+    { icon: Settings, label: 'Configurações', href: '/settings' },
   ];
 
   const handleLogoutClick = () => {

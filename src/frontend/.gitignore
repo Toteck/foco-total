@@ -1,11 +1,8 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-<<<<<<< HEAD
+
 # Next.js
 .next/
 out/
-=======
 
->>>>>>> 80c84b2bf8aa341d8b624c608fff0ef122b0af49
 # dependencies
 /node_modules
 /.pnp
