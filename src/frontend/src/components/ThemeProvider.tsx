@@ -11,6 +11,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 // Contexto para o tema
@@ -25,6 +35,7 @@ export const useTheme = () => useContext(ThemeContext);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [darkMode, setDarkMode] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
   const toggleDarkMode = () => setDarkMode(!darkMode);
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
@@ -37,18 +48,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     role: 'Administrador',
   };
 
-  const handleLogout = () => {
-    // Adicione aqui a lógica de logout
-    console.log('Logout realizado');
-    // Redirecionar para login, limpar sessão, etc.
-  };
-
   const menuItems = [
     { icon: Home, label: 'Home', href: '/' },
     { icon: CheckSquare, label: 'Tarefas', href: '/tarefas' },
     { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
     { icon: Settings, label: 'Configurações', href: '/configuracoes' },
   ];
+
+  const handleLogoutClick = () => {
+    setShowLogoutDialog(true);
+    setSidebarOpen(false); // Fecha sidebar se aberta
+  };
+
+  const confirmLogout = () => {
+    // Remove dados do localStorage
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    
+    // Redireciona para login
+    window.location.href = '/login';
+  };
 
   return (
     <ThemeContext.Provider value={{ darkMode, toggleDarkMode }}>
@@ -104,7 +123,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               <div className="p-4 border-t border-teal-800 dark:border-gray-800">
                 <button
                   className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-900/20 transition-colors text-red-400 w-full"
-                  onClick={toggleSidebar}
+                  onClick={handleLogoutClick}
                 >
                   <LogOut size={20} />
                   <span className="font-medium">Sair</span>
@@ -192,16 +211,41 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                   <DropdownMenuSeparator className="bg-teal-200 dark:bg-gray-700" />
                   
                   <DropdownMenuItem 
-                    onClick={handleLogout}
+                    onClick={handleLogoutClick}
                     className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-900/20"
                   >
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span className="font-medium"><a href="/login">Sair da Conta</a></span>
+                    <span className="font-medium">Sair da Conta</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
           </header>
+
+          {/* Dialog de Confirmação de Logout */}
+          <AlertDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
+            <AlertDialogContent className="bg-white dark:bg-gray-800">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-teal-900 dark:text-teal-400">
+                  Confirmar Saída
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-gray-600 dark:text-gray-400">
+                  Tem certeza que deseja sair da sua conta? Você precisará fazer login novamente para acessar o sistema.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600">
+                  Cancelar
+                </AlertDialogCancel>
+                <AlertDialogAction 
+                  onClick={confirmLogout}
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                >
+                  Sair
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
 
           {/* Conteúdo das páginas */}
           <main className="h-[calc(100vh-73px)]">
