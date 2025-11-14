@@ -1,4 +1,5 @@
 const { PrismaClient } = require('@prisma/client');
+const asyncHandler = require('../middlewares/asyncHandler');
 
 // Criar instância do Prisma com tratamento de erro
 const prisma = new PrismaClient({
@@ -14,8 +15,9 @@ prisma.$connect()
   });
 
 // GET /tasks - Listar todas as tarefas
-const getTasks = async (req, res) => {
-  const { userId, status, goalId } = req.query;
+const getTasks = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
+  const { status, goalId } = req.query;
 
   // Validar status se fornecido
   if (status && !['PENDING', 'COMPLETED'].includes(status)) {
@@ -23,13 +25,12 @@ const getTasks = async (req, res) => {
   }
 
   // Montar filtro de forma robusta
-  const where = {};
-  if (typeof userId === 'string' && userId.trim() !== '') where.userId = userId;
-  if (typeof status === 'string' && status.trim() !== '') where.status = status;
-  if (typeof goalId === 'string' && goalId.trim() !== '') where.goalId = goalId;
+  const where = { userId };
+ if (status) where.status = status;
+ if (goalId) where.goalId = goalId;
 
   const tasks = await prisma.task.findMany({
-    where,
+    where, 
     include: {
       user: {
         select: { id: true, name: true, email: true }
@@ -42,42 +43,42 @@ const getTasks = async (req, res) => {
   });
 
   res.json(tasks);
-};
+});
 
 // GET /tasks/:id - Buscar tarefa por ID
-const getTaskById = async (req, res) => {
+const getTaskById = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
   const { id } = req.params;
   
-  const task = await prisma.task.findUnique({
-    where: { id },
+  const task = await prisma.task.findFirst({
+    where: { id, userId },
     include: {
       user: {
         select: { id: true, name: true, email: true }
       },
       goal: {
         select: { id: true, title: true }
-      }
+      },
     }
   });
   
   if (!task) {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
+
   }
   
   res.json(task);
-};
+});
 
 // POST /tasks - Criar nova tarefa
-const createTask = async (req, res) => {
-  const { title, description, status, dueDate, userId, goalId } = req.body;
+const createTask = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
+  const { title, description, status, dueDate, goalId } = req.body;
   
   // Validações
   if (!title || title.trim() === '') {
     return res.status(400).json({ error: 'O campo "title" é obrigatório e não pode estar vazio' });
-  }
-  
-  if (!userId || userId.trim() === '') {
-    return res.status(400).json({ error: 'O campo "userId" é obrigatório' });
+    
   }
   
   if (status && !['PENDING', 'COMPLETED'].includes(status)) {
@@ -122,10 +123,11 @@ const createTask = async (req, res) => {
   });
   
   res.status(201).json(task);
-};
+});
 
 // PATCH /tasks/:id - Atualizar tarefa
-const updateTask = async (req, res) => {
+const updateTask = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
   const { id } = req.params;
   const { title, description, status, dueDate, goalId } = req.body;
   
@@ -143,7 +145,7 @@ const updateTask = async (req, res) => {
   }
   
   // Verificar se a tarefa existe
-  const taskExists = await prisma.task.findUnique({ where: { id } });
+  const taskExists = await prisma.task.findFirst({ where: { id , userId } });
   if (!taskExists) {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
   }
@@ -178,14 +180,15 @@ const updateTask = async (req, res) => {
   });
   
   res.json(task);
-};
+});
 
 // DELETE /tasks/:id - Excluir tarefa
-const deleteTask = async (req, res) => {
+const deleteTask = asyncHandler(async (req, res) => {
+    const userId = req.user.id;
   const { id } = req.params;
   
   // Verificar se a tarefa existe
-  const taskExists = await prisma.task.findUnique({ where: { id } });
+  const taskExists = await prisma.task.findFirst({ where: { id, userId } });
   if (!taskExists) {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
   }
@@ -195,7 +198,7 @@ const deleteTask = async (req, res) => {
   });
   
   res.status(204).send();
-};
+});
 
 module.exports = {
   getTasks,

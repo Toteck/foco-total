@@ -11,6 +11,7 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var tasksRouter = require('./routes/tasks');
 var goalsRouter = require('./routes/goals');
+var authRouter = require('./routes/auth');
 
 var app = express();
 console.log('✅ App carregado com sucesso');
@@ -38,6 +39,8 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api/tasks', tasksRouter);
 app.use('/api/goals', goalsRouter);
+app.use('/api/auth', authRouter);
+
 
 // Catch 404 and forward to error handler
 app.use(function (req, res, next) {
