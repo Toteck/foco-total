@@ -194,198 +194,192 @@ Este projeto é de uso interno e faz parte do módulo de desenvolvimento do sist
 
 ---
 
-## 🔄 Atualização: Backend API — guia rápido
+## 🔄 Atualização: Backend API — Guia Completo
 
-Esta seção complementa o guia acima com foco no backend (Express + Prisma).
+Esta seção foi atualizada para refletir as melhorias recentes: testes automatizados com Jest, sanitização de variáveis, validações centralizadas, logout, rate limiting condicionado e relacionamento Task ↔ Goal.
 
-### 🌍 Endereço e porta
+### 🌍 Porta e Endpoints Base
 
-- Backend roda por padrão em: http://localhost:5000
-- A porta pode ser alterada via variável de ambiente `PORT` no arquivo `src/backend/.env`.
+- Porta padrão atual: `3001` (configurável via `PORT`).  
+- Health check: `GET /health` → retorna status da API.  
+- Base da API (desenvolvimento): `http://localhost:3001/api`.
 
-### 🔐 Variáveis de ambiente (backend)
+### 🔐 Variáveis de Ambiente (Backend / Raiz)
 
-Crie o arquivo `src/backend/.env` (há um `.env.example` como referência):
-
-```env
-PORT=5000
-DATABASE_URL=postgres://user:senha@localhost:5432/focototal
-```
-
-Se o frontend precisar chamar a API, configure também `src/frontend/.env.local`:
+Arquivo de referência: `.env.example` na raiz. Crie um `.env` na raiz (carregado pelo backend e pelo frontend quando necessário). Principais variáveis usadas pelo backend:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
+PORT=3001
+DATABASE_URL=postgres://usuario:senha@localhost:5432/focototal
+JWT_SECRET=changeme-dev
+RATE_LIMIT_WINDOW_MS=60000
+RATE_LIMIT_MAX_REQUESTS=100
+CORS_ORIGIN=http://localhost:3000
+SWAGGER_ENABLED=true
+SWAGGER_ROUTE=/docs
+NODE_ENV=development
 ```
 
-### ▶️ Como rodar somente o backend
+Variáveis consumidas pelo frontend (Next.js):
 
-No diretório `src/backend`:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+NEXT_PUBLIC_DEV_MODE=true
+```
+
+Em ambiente de teste (`NODE_ENV=test`) o rate limiter é automaticamente desativado para evitar falsos negativos nos testes.
+
+### 🧪 Testes (Jest)
+
+Os testes de API (controllers, middlewares, validações) rodam com Jest + Supertest.
+
+Arquivos principais:
+- `src/backend/jest.config.js` → Configuração geral (match dos testes, setup).
+- `src/backend/jest.setup.js` → Carrega variáveis de ambiente (.env.test → .env → fallback) e evita hard-code de segredos.
+- Diretório de testes: `src/backend/__tests__/` (ex.: `controllers/authController.test.js`).
+
+Execução:
+```powershell
+cd src/backend
+npm test
+```
+
+Para depurar: defina `JEST_DEBUG=1` no ambiente para logs adicionais (segredos são redigidos).
+
+### ▶️ Executando Apenas o Backend
 
 ```powershell
-# Instalar dependências (se ainda não instalou na raiz)
-npm install
-
-# Rodar com auto-reload (nodemon)
-npm run dev
-
-# Rodar sem auto-reload
-npm start
+cd src/backend
+npm install        # caso não tenha feito na raiz
+npm run dev        # nodemon + reload
+npm start          # execução simples
 ```
 
-Health check: GET http://localhost:5000/health
+Se o frontend chamar a API, assegure-se que `NEXT_PUBLIC_API_URL` aponta para a URL correta.
 
-### 🗄️ Prisma (banco de dados)
+### 🗄️ Prisma (Banco de Dados)
 
-Ainda no diretório `src/backend`:
-
+Scripts (executar dentro de `src/backend`):
 ```powershell
-# Gerar cliente Prisma
-npm run prisma:generate
-
-# Migrar o banco (criar/atualizar schema)
-npm run prisma:migrate
-
-# Abrir Prisma Studio
-npm run prisma:studio
-
-# (Opcional) Popular o banco
-npm run prisma:seed
+npm run prisma:generate  # gera cliente
+npm run prisma:migrate   # aplica migrations
+npm run prisma:studio    # visualização
+npm run prisma:seed      # (opcional) popular dados
 ```
 
-Certifique-se de que `DATABASE_URL` está correto no `.env` antes de executar os comandos.
-
-### 🧪 Testes E2E da API
-
-Os testes estão em `src/backend/test.js`. Pré-requisito: o backend deve estar rodando em http://localhost:5000.
-
-```powershell
-# Terminal 1 — subir a API
-npm run dev
-
-# Terminal 2 — rodar a suíte E2E
-node test.js
-```
-
-### 📎 Relacionamento entre Goals (Metas) e Tasks (Tarefas)
-
-O modelo de dados utiliza o Prisma e segue esta estrutura relevante (simplificada):
-
+Relacionamento atual Task ↔ Goal (trecho relevante):
 ```prisma
 model Task {
-  id        String  @id @default(uuid())
-  title     String
-  status    Status  @default(PENDING)
-  userId    String
-  goalId    String?   // Relacionamento OPCIONAL
-  goal      Goal?     @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  id      String  @id @default(uuid())
+  title   String
+  status  Status  @default(PENDING)
+  userId  String
+  goalId  String?  // opcional
+  goal    Goal?    @relation(fields: [goalId], references: [id], onDelete: SetNull)
 }
 
 model Goal {
-  id        String   @id @default(uuid())
-  title     String
-  target    Int
-  current   Int      @default(0)
-  userId    String
-  tasks     Task[]   // Uma meta pode ter várias tarefas
+  id      String  @id @default(uuid())
+  title   String
+  target  Int
+  current Int     @default(0)
+  userId  String
+  tasks   Task[]
 }
 ```
 
-Principais pontos:
+Pontos-chave:
+1. Task pode existir sem meta (`goalId = null`).
+2. Vincular: enviar `goalId` no POST/PATCH de Task.
+3. Desvincular: PATCH com `goalId: null`.
+4. Exclusão de Goal mantém Tasks (SetNull).
+5. Filtros suportados em `/api/tasks`: `goalId`, `status`, `userId`.
+6. Listar tarefas de uma meta: `GET /api/goals/:goalId/tasks`.
 
-1. Uma Task pode existir de forma independente (sem `goalId`).
-2. Ao vincular uma Task a uma Goal, basta enviar `goalId` no POST ou PATCH.
-3. Para desvincular, envie `goalId: null` em um PATCH da tarefa.
-4. Se uma Goal for excluída, as Tasks associadas NÃO são apagadas; seu `goalId` vira `null` (`onDelete: SetNull`).
-5. Filtros suportados em `/api/tasks`:
-   - `?goalId=<uuid>` → retorna somente tarefas vinculadas à meta.
-   - `?status=PENDING|COMPLETED` → filtra por status.
-   - `?userId=<uuid>` → filtra por usuário.
-6. Filtros em `/api/goals`: `?userId=<uuid>`.
+### 🔑 Autenticação & Logout
 
-#### Exemplo de criação de tarefa independente
+Fluxo principal:
+1. Registro → `POST /api/auth/register` (cria usuário, valida campos).
+2. Login → `POST /api/auth/login` (retorna token JWT).
+3. Rotas protegidas exigem header `Authorization: Bearer <token>`.
+4. Logout → `POST /api/auth/logout` (invalidação lógica / limpeza lado cliente; backend pode opcionalmente manter lista de tokens revogados se necessário em evolução futura).
 
+Validações aplicadas (exemplos):
+- Email obrigatório e formato válido.
+- Senha com comprimento mínimo definido.
+- Impede registro duplicado (retorna status adequado).
+- Middleware de autenticação rejeita token inválido ou expirado.
+
+### ✅ Middlewares Relevantes
+
+- `authMiddleware` → verifica e decodifica JWT, anexa usuário ao request.
+- `rateLimiter` → aplicado em produção/desenvolvimento; ignorado em `NODE_ENV=test`.
+- `validate` → esquemas centralizados em `src/backend/validations/` para entradas (ex.: login, registro, tarefas).
+- `errorHandler` (dentro de `app.js`) → garante resposta JSON consistente usando `err.statusCode || 500`.
+
+### 📊 Exemplos de Requisição (Autenticação)
+
+Registro:
 ```http
-POST /api/tasks
+POST /api/auth/register
 Content-Type: application/json
 {
-  "title": "Comprar café",
-  "userId": "<user-uuid>"
+  "name": "João Silva",
+  "email": "joao@test.com",
+  "password": "senha123"
 }
 ```
 
-#### Exemplo de criação de tarefa já vinculada a uma meta
-
+Login:
 ```http
-POST /api/tasks
+POST /api/auth/login
 Content-Type: application/json
 {
-  "title": "Implementar backend",
-  "status": "COMPLETED",
-  "userId": "<user-uuid>",
-  "goalId": "<goal-uuid>"
+  "email": "joao@test.com",
+  "password": "senha123"
 }
 ```
 
-#### Vincular posteriormente uma tarefa existente a outra meta
-
+Logout:
 ```http
-PATCH /api/tasks/<task-uuid>
-Content-Type: application/json
-{ "goalId": "<nova-goal-uuid>" }
+POST /api/auth/logout
+Authorization: Bearer <token>
 ```
 
-#### Desvincular uma tarefa de qualquer meta
-
-```http
-PATCH /api/tasks/<task-uuid>
-Content-Type: application/json
-{ "goalId": null }
+### 🧪 Exemplo (Registro via PowerShell)
+```powershell
+$response = Invoke-RestMethod -Uri 'http://localhost:3001/api/auth/register' -Method POST -ContentType 'application/json' -Body (@{name='João Silva';email='joao@test.com';password='senha123'} | ConvertTo-Json)
+$response | ConvertTo-Json -Depth 5
 ```
 
-#### Buscar tarefas de uma meta específica
+### 🛡️ Rate Limiting
 
-```http
-GET /api/goals/<goal-uuid>/tasks
+Configuração básica controlada por:
+```env
+RATE_LIMIT_WINDOW_MS=60000
+RATE_LIMIT_MAX_REQUESTS=100
 ```
+Nos testes (`NODE_ENV=test`) o middleware retorna imediatamente (sem bloquear) para evitar falhas artificiais.
 
-#### Resposta típica de `/api/tasks`
+### 🧩 Estrutura dos Testes
 
-```json
-[
-  {
-    "id": "...",
-    "title": "Comprar café",
-    "status": "PENDING",
-    "goalId": null,
-    "user": { "id": "...", "name": "João" },
-    "goal": null
-  },
-  {
-    "id": "...",
-    "title": "Implementar backend",
-    "status": "COMPLETED",
-    "goalId": "<goal-uuid>",
-    "user": { "id": "...", "name": "João" },
-    "goal": { "id": "<goal-uuid>", "title": "Lançar MVP do Sistema" }
-  }
-]
-```
+Cada teste utiliza Supertest para simular chamadas HTTP sem subir um servidor externo persistente. Cuidados aplicados:
+- Limpeza de dados entre cenários (quando necessário).
+- Uso de variáveis de ambiente carregadas dinamicamente.
+- Evita dependência de logs ou timeouts artificiais.
 
-#### Resposta típica de `/api/goals`
+### 📌 Boas Práticas Internas Adotadas
 
-```json
-[
-  {
-    "id": "<goal-uuid>",
-    "title": "Lançar MVP do Sistema",
-    "target": 10,
-    "current": 5,
-    "tasks": [
-      { "id": "<task1>", "title": "Implementar backend", "status": "COMPLETED" },
-      { "id": "<task2>", "title": "Criar frontend", "status": "PENDING" }
-    ]
-  }
-]
-```
+- Nenhum segredo sensível hard-coded nos arquivos de teste.
+- Fallback seguro para variáveis ausentes (placeholders não produtivos).
+- Respostas de erro padronizadas (`{ message, statusCode }`).
+- Validações centralizadas para reduzir duplicação em controllers.
+
+### 🔄 Próximos Passos Sugeridos
+
+- Adicionar seção mais detalhada de Swagger quando documentação estiver estável.
+- Introduzir lista de tokens revogados para logout definitivo (se requisito surgir).
+- Criar `.env.test` dedicado para isolamento completo do banco de testes.
+
+---
 
