@@ -2,15 +2,11 @@
 import { NextResponse } from 'next/server'
 
 export function middleware(request) {
-// middleware.js
   console.log('🔍 MIDDLEWARE EXECUTANDO:', request.nextUrl.pathname)
 
-  
-  // ... resto do código
-
-
   const token = request.cookies.get('token')?.value
-    console.log('🔑 Token encontrado:', token)
+  console.log('🔑 Token encontrado:', token)
+  
   const { pathname } = request.nextUrl
   
   // Define rotas públicas
@@ -26,9 +22,9 @@ export function middleware(request) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
   
-  // Se tem token e está tentando acessar login/register, redireciona
+  // Se tem token e está tentando acessar login/register, redireciona para tasks
   if (token && (pathname === '/login' || pathname === '/register')) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
+    return NextResponse.redirect(new URL('/tasks', request.url)) // ✅ Mudou aqui
   }
   
   return NextResponse.next()

@@ -82,8 +82,8 @@ export default function LoginPage() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      // Redirecionar para a página principal
-      router.push('/tarefas');
+      // Redirecionar para tasks
+      router.push('/tasks');
       router.refresh();
       
     } catch (err: any) {

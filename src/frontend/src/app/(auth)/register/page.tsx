@@ -129,9 +129,9 @@ export default function RegisterPage() {
       // Mostrar mensagem de sucesso
       setSuccess(true);
 
-      // Redirecionar após 2 segundos
+      // Redirecionar após 2 segundos para tasks
       setTimeout(() => {
-        router.push('/tarefas');
+        router.push('/tasks');
         router.refresh();
       }, 2000);
       
