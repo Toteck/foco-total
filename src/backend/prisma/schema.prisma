@@ -20,6 +20,7 @@ model User {
   goals     Goal[]
 
   @@map("users")
+  @@index([email])
 }
 
 model Task {
@@ -43,6 +44,8 @@ model Task {
   @@index([userId])
   @@index([status])
   @@index([goalId])
+  @@index([userId, status])
+  @@index([dueDate])
 }
 
 // MODELO DE META (Goal) - OPCIONAL
@@ -67,6 +70,8 @@ model Goal {
 
   @@map("goals")
   @@index([userId])
+  @@index([userId, completed])
+  @@index([deadline])
 }
 
 // ENUM DE STATUS DA TAREFA
