@@ -1,0 +1,25 @@
+{
+  "watch": [
+    "app.js",
+    "server.js",
+    "controllers",
+    "middlewares",
+    "routes",
+    "validations",
+    "prisma/schema.prisma"
+  ],
+  "ignore": [
+    "node_modules",
+    "__tests__",
+    "**/*.test.js",
+    "public",
+    ".next",
+    "coverage"
+  ],
+  "ext": "js,json,ts,prisma",
+  "delay": "250",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "exec": "node server.js"
+}
