@@ -1,8 +1,21 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useState } from 'react';
-import { Menu, User, Sun, Moon, Home, LayoutDashboard, Settings, LogOut, X, CheckSquare, Mail, Phone } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import React, { createContext, useContext, useState } from "react";
+import {
+  Menu,
+  User,
+  Sun,
+  Moon,
+  Home,
+  LayoutDashboard,
+  Settings,
+  LogOut,
+  X,
+  CheckSquare,
+  Mail,
+  Phone,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +23,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,8 +33,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+} from "@/components/ui/alert-dialog";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 // Contexto para o tema
 const ThemeContext = createContext({
@@ -42,17 +55,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   // Dados do usuário (você pode substituir por dados reais)
   const userProfile = {
-    name: 'João Silva',
-    email: 'joao.silva@email.com',
-    phone: '+55 (85) 99999-9999',
-    role: 'Administrador',
+    name: "João Silva",
+    email: "joao.silva@email.com",
+    phone: "+55 (85) 99999-9999",
+    role: "Administrador",
   };
 
   const menuItems = [
-    { icon: Home, label: 'Home', href: '/home' },
-    { icon: CheckSquare, label: 'Tarefas', href: '/tasks' },
-    { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
-    { icon: Settings, label: 'Configurações', href: '/settings' },
+    { icon: Home, label: "Home", href: "/home" },
+    { icon: CheckSquare, label: "Tarefas", href: "/tasks" },
+    { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
+    { icon: Settings, label: "Configurações", href: "/settings" },
   ];
 
   const handleLogoutClick = () => {
@@ -62,16 +75,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const confirmLogout = () => {
     // Remove dados do localStorage
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
     // Redireciona para login
-    window.location.href = '/login';
+    window.location.href = "/login";
   };
 
   return (
     <ThemeContext.Provider value={{ darkMode, toggleDarkMode }}>
-      <div className={darkMode ? 'dark' : ''}>
+      <div className={darkMode ? "dark" : ""}>
         <div className="min-h-screen bg-gradient-to-br from-teal-50 to-white dark:from-gray-900 dark:to-gray-800">
           {/* Overlay */}
           {sidebarOpen && (
@@ -84,7 +97,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           {/* Sidebar */}
           <aside
             className={`fixed top-0 left-0 h-full w-72 bg-teal-900 dark:bg-gray-950 text-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out ${
-              sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+              sidebarOpen ? "translate-x-0" : "-translate-x-full"
             }`}
           >
             <div className="flex flex-col h-full">
@@ -143,8 +156,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               >
                 <Menu size={24} />
               </Button>
+              <h1 className="text-white dark:text-white">FocoTotal</h1>
             </div>
-            
+
             <div className="flex items-center gap-3">
               <Button
                 variant="ghost"
@@ -154,24 +168,30 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               >
                 {darkMode ? <Sun size={20} /> : <Moon size={20} />}
               </Button>
-              
+
               {/* Dropdown de Perfil */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button 
-                    variant="secondary" 
-                    size="icon" 
+                  <Button
+                    variant="secondary"
+                    size="icon"
                     className="w-10 h-10 bg-teal-700 hover:bg-teal-600 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full"
                   >
                     <User className="text-white" size={20} />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-64 bg-white dark:bg-gray-800 border-teal-200 dark:border-gray-700">
+                <DropdownMenuContent
+                  align="end"
+                  className="w-64 bg-white dark:bg-gray-800 border-teal-200 dark:border-gray-700"
+                >
                   {/* Header do Perfil */}
                   <div className="flex items-center gap-3 p-3 border-b border-teal-200 dark:border-gray-700">
                     <Avatar className="h-12 w-12 bg-teal-600 dark:bg-teal-700">
                       <AvatarFallback className="text-white font-bold">
-                        {userProfile.name.split(' ').map(n => n[0]).join('')}
+                        {userProfile.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
                       </AvatarFallback>
                     </Avatar>
                     <div className="flex-1 min-w-0">
@@ -187,21 +207,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                   <DropdownMenuLabel className="text-xs text-teal-700 dark:text-teal-500">
                     Informações
                   </DropdownMenuLabel>
-                  
+
                   <DropdownMenuItem className="cursor-default focus:bg-transparent">
                     <Mail className="mr-2 h-4 w-4 text-teal-600 dark:text-teal-500" />
                     <div className="flex flex-col">
-                      <span className="text-xs text-teal-700 dark:text-teal-500">Email</span>
+                      <span className="text-xs text-teal-700 dark:text-teal-500">
+                        Email
+                      </span>
                       <span className="text-sm font-medium text-teal-900 dark:text-teal-400 truncate">
                         {userProfile.email}
                       </span>
                     </div>
                   </DropdownMenuItem>
-                  
+
                   <DropdownMenuItem className="cursor-default focus:bg-transparent">
                     <Phone className="mr-2 h-4 w-4 text-teal-600 dark:text-teal-500" />
                     <div className="flex flex-col">
-                      <span className="text-xs text-teal-700 dark:text-teal-500">Telefone</span>
+                      <span className="text-xs text-teal-700 dark:text-teal-500">
+                        Telefone
+                      </span>
                       <span className="text-sm font-medium text-teal-900 dark:text-teal-400">
                         {userProfile.phone}
                       </span>
@@ -209,8 +233,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                   </DropdownMenuItem>
 
                   <DropdownMenuSeparator className="bg-teal-200 dark:bg-gray-700" />
-                  
-                  <DropdownMenuItem 
+
+                  <DropdownMenuItem
                     onClick={handleLogoutClick}
                     className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-900/20"
                   >
@@ -223,21 +247,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Dialog de Confirmação de Logout */}
-          <AlertDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
+          <AlertDialog
+            open={showLogoutDialog}
+            onOpenChange={setShowLogoutDialog}
+          >
             <AlertDialogContent className="bg-white dark:bg-gray-800">
               <AlertDialogHeader>
                 <AlertDialogTitle className="text-teal-900 dark:text-teal-400">
                   Confirmar Saída
                 </AlertDialogTitle>
                 <AlertDialogDescription className="text-gray-600 dark:text-gray-400">
-                  Tem certeza que deseja sair da sua conta? Você precisará fazer login novamente para acessar o sistema.
+                  Tem certeza que deseja sair da sua conta? Você precisará fazer
+                  login novamente para acessar o sistema.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel className="bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600">
                   Cancelar
                 </AlertDialogCancel>
-                <AlertDialogAction 
+                <AlertDialogAction
                   onClick={confirmLogout}
                   className="bg-red-600 hover:bg-red-700 text-white"
                 >
@@ -248,9 +276,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           </AlertDialog>
 
           {/* Conteúdo das páginas */}
-          <main className="h-[calc(100vh-73px)]">
-            {children}
-          </main>
+          <main className="h-[calc(100vh-73px)]">{children}</main>
         </div>
       </div>
     </ThemeContext.Provider>

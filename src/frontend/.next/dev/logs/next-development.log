@@ -1,344 +1,1036 @@
-[00:00:02.766] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-[00:00:03.772] Server  LOG      ✓ Ready in 3s
-[00:00:19.075] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /
-[00:00:19.075] Server  LOG     🔑 Token encontrado: undefined
-[00:00:22.090] Server  LOG      ○ Compiling / ...
-[00:00:23.936] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:24.318] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:00:24.321] Server  LOG     🔑 Token encontrado: undefined
-[00:03:14.837] Server  ERROR    ⨯ The file "./src\middleware.ts" must export a function, either as a default export or as a named "middleware" export.
-This function is what Next.js runs for every request handled by this middleware.
+[00:00:02.773] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:03.732] Server  LOG      ✓ Ready in 2.9s
+[00:00:06.649] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /
+[00:00:06.650] Server  LOG     🔑 Token encontrado: undefined
+[00:00:09.676] Server  LOG      ○ Compiling / ...
+[00:00:11.734] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:12.040] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:00:12.042] Server  LOG     🔑 Token encontrado: undefined
+[00:00:15.052] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /register
+[00:00:15.053] Server  LOG     🔑 Token encontrado: undefined
+[00:00:16.140] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:35.171] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /auth/register
+[00:00:35.172] Server  LOG     🔑 Token encontrado: undefined
+[00:01:37.347] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth.service'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
 
-Why this happens:
-- The file exists but doesn't export a function.
-- The export is not a function (e.g., an object or constant).
-- There's a syntax error preventing the export from being recognized.
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
 
-To fix it:
-- Ensure this file has either a default or "middleware" function export.
 
-Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-[00:03:15.030] Server  LOG      ✓ Compiled in 165ms
-[00:03:15.738] Browser ERROR   ./foco-total/src/frontend/src/middleware.ts
-Middleware is missing expected function export name
-This function is what Next.js runs for every request handled by this middleware.
-
-Why this happens:
-- The file exists but doesn't export a function.
-- The export is not a function (e.g., an object or constant).
-- There's a syntax error preventing the export from being recognized.
-
-To fix it:
-- Ensure this file has either a default or "middleware" function export.
-
-Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-[00:03:23.136] Server  LOG      ✓ Compiled in 137ms
-[00:04:02.305] Server  LOG      ✓ Compiled in 94ms
-[00:04:04.850] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:04:04.850] Server  LOG     🔑 Token encontrado: undefined
-[00:04:05.269] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:11.051] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:04:11.052] Server  LOG     🔑 Token encontrado: undefined
-[00:04:13.270] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:05:15.490] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:05:15.490] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:05:23.958] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:05:23.958] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:12:04.570] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /
-[00:12:04.571] Server  LOG     🔑 Token encontrado: undefined
-[00:12:04.920] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:12:04.963] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:12:04.964] Server  LOG     🔑 Token encontrado: undefined
-[00:12:14.487] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:14.487] Server  LOG     🔑 Token encontrado: undefined
-[00:12:15.545] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:12:46.503] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:46.504] Server  LOG     🔑 Token encontrado: undefined
-[00:12:49.181] Server  ERROR    ⨯ Error: The default export is not a React Component in "/home/page"
-[00:12:50.315] Server  ERROR    ⨯ Error: The default export is not a React Component in "/home/page"
-[00:12:51.948] Server  LOG      ✓ Compiled in 1589ms
-[00:12:52.991] Server  ERROR   Node.js fs rename failed after 101 retries with error Error: EPERM: operation not permitted, rename 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js.tmp.33oxb5icsiv' -> 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js'
-[00:12:52.999] Server  ERROR    ⨯ Error: EPERM: operation not permitted, rename 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js.tmp.33oxb5icsiv' -> 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js'
-[00:12:54.154] Server  WARN    Could not find files for /_error in .next/build-manifest.json
-[00:12:54.165] Server  WARN    Could not find files for /_error in .next/build-manifest.json
-[00:12:54.205] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:54.206] Server  LOG     🔑 Token encontrado: undefined
-[00:12:54.731] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:54.732] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.013] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.014] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.122] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.123] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.218] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.219] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.321] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.322] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.424] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.425] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.553] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.555] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.698] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.699] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.872] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.872] Server  LOG     🔑 Token encontrado: undefined
-[00:12:55.991] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:55.992] Server  LOG     🔑 Token encontrado: undefined
-[00:12:56.074] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:56.075] Server  LOG     🔑 Token encontrado: undefined
-[00:12:56.156] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:56.157] Server  LOG     🔑 Token encontrado: undefined
-[00:12:56.247] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:56.248] Server  LOG     🔑 Token encontrado: undefined
-[00:12:56.353] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:12:56.354] Server  LOG     🔑 Token encontrado: undefined
-[00:12:57.092] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:14:44.472] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:14:44.473] Server  LOG     🔑 Token encontrado: undefined
-[00:14:45.027] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:14:50.241] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:14:50.241] Server  LOG     🔑 Token encontrado: undefined
-[00:14:50.700] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:14:53.942] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:14:53.943] Server  LOG     🔑 Token encontrado: undefined
-[00:14:54.401] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:14:56.792] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:14:56.793] Server  LOG     🔑 Token encontrado: undefined
-[00:14:57.153] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:14:59.284] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /
-[00:14:59.285] Server  LOG     🔑 Token encontrado: undefined
-[00:14:59.626] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:14:59.651] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:14:59.652] Server  LOG     🔑 Token encontrado: undefined
-[00:15:04.228] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:15:04.229] Server  LOG     🔑 Token encontrado: undefined
-[00:15:04.616] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:15:09.421] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:15:09.422] Server  LOG     🔑 Token encontrado: undefined
-[00:15:09.877] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:15:12.469] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /
-[00:15:12.470] Server  LOG     🔑 Token encontrado: undefined
-[00:15:12.821] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:15:12.858] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:15:12.859] Server  LOG     🔑 Token encontrado: undefined
-[00:15:29.270] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:15:29.271] Server  LOG     🔑 Token encontrado: undefined
-[00:15:29.336] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:15:29.337] Server  LOG     🔑 Token encontrado: undefined
-[00:15:30.292] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:15:30.293] Server  LOG     🔑 Token encontrado: undefined
-[00:15:30.359] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
-[00:15:30.359] Server  LOG     🔑 Token encontrado: undefined
-[00:15:35.691] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:15:35.691] Server  LOG     🔑 Token encontrado: undefined
-[00:15:36.775] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:15:38.874] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:15:38.875] Server  LOG     🔑 Token encontrado: undefined
-[00:15:39.746] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:45.021] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./foco-total/src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:18:45.033] Server  LOG      ✓ Compiled in 114ms
-[00:18:45.060] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:18:45.062] Server  LOG     🔑 Token encontrado: undefined
-[00:18:45.091] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:18:45.092] Server  LOG     🔑 Token encontrado: undefined
-[00:18:46.846] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:47.196] Server  LOG      ✓ Compiled in 167ms
-[00:18:47.485] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <HTTPAccessFallbackErrorBoundary pathname="/home" notFound={<SegmentViewNode>} forbidden={undefined} ...>
-      <RedirectBoundary>
-        <RedirectErrorBoundary router={{...}}>
-          <InnerLayoutRouter url="/home" tree={[...]} params={{}} cacheNode={{lazyData:null, ...}} segmentPath={[...]} ...>
-            <SegmentViewNode type="layout" pagePath="/foco-tota...">
-              <SegmentTrieNode>
-              <script>
-              <script>
-              <script>
-              <DashboardLayout>
-                <ThemeProvider>
-                  <div className="">
-                    <div className="min-h-scre...">
-                      <aside className="fixed top-...">
-                        <div className="flex flex-...">
-                          <div className="flex items...">
-                            <h2
-+                             className="text-xl font-bold text"
--                             className={"text-xl font-bold "}
-                            >
-+                             Menu
-                            ...
-                          ...
-                      ...
-          ...
-
-[00:18:49.219] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./foco-total/src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:18:49.226] Server  LOG      ✓ Compiled in 107ms
-[00:18:49.257] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:18:49.258] Server  LOG     🔑 Token encontrado: undefined
-[00:18:50.392] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:53.347] Server  LOG      ✓ Compiled in 190ms
-[00:18:53.364] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./foco-total/src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:18:53.386] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:18:53.387] Server  LOG     🔑 Token encontrado: undefined
-[00:18:53.408] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:18:53.409] Server  LOG     🔑 Token encontrado: undefined
-[00:18:54.570] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:18:59.289] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:18:59.289] Server  LOG     🔑 Token encontrado: undefined
-[00:19:00.206] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:19:34.556] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./foco-total/src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:19:34.586] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:19:34.587] Server  LOG     🔑 Token encontrado: undefined
-[00:19:34.590] Server  LOG      ✓ Compiled in 94ms
-[00:19:34.611] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:19:34.613] Server  LOG     🔑 Token encontrado: undefined
-[00:19:35.866] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:19:37.557] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./foco-total/src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:19:37.587] Server  LOG      ✓ Compiled in 179ms
-[00:19:37.593] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:19:37.594] Server  LOG     🔑 Token encontrado: undefined
-[00:19:37.611] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:19:37.612] Server  LOG     🔑 Token encontrado: undefined
-[00:19:38.811] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:19:42.608] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:19:42.609] Server  LOG     🔑 Token encontrado: undefined
-[00:19:43.495] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:19:55.889] Server  WARN     ⚠ Fast Refresh had to perform a full reload when ./foco-total/src/frontend/src/components/ThemeProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
-[00:19:55.912] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:19:55.913] Server  LOG     🔑 Token encontrado: undefined
-[00:19:55.917] Server  LOG      ✓ Compiled in 98ms
-[00:19:55.926] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /home
-[00:19:55.926] Server  LOG     🔑 Token encontrado: undefined
-[00:19:57.213] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:20:47.492] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:20:47.492] Server  LOG     🔑 Token encontrado: undefined
-[00:20:48.587] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:20:56.425] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /settings
-[00:20:56.426] Server  LOG     🔑 Token encontrado: undefined
-[00:20:56.833] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:20:58.940] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:20:58.941] Server  LOG     🔑 Token encontrado: undefined
-[00:20:59.320] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:34:42.429] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:34:42.429] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:43:31.845] Server  LOG      ✓ Compiled in 328ms
-[00:44:24.368] Server  LOG      ✓ Compiled in 184ms
-[00:48:52.833] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:48:52.833] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:49:14.765] Server  LOG      ✓ Compiled in 187ms
-[00:49:18.244] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:49:18.245] Server  LOG     🔑 Token encontrado: undefined
-[00:49:19.210] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:49:21.131] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:49:21.131] Server  LOG     🔑 Token encontrado: undefined
-[00:49:21.481] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:49:27.630] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:49:27.630] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:49:46.844] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:49:46.844] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:50:00.105] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:50:00.105] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:50:44.249] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:50:44.249] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:50:53.851] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:50:53.851] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:51:05.351] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:51:05.352] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:57:37.491] Server  LOG      ✓ Compiled in 114ms
-[00:57:37.615] Browser ERROR   ./foco-total/src/frontend/src/app/globals.css
-Error evaluating Node.js code
-CssSyntaxError: C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\src\app\globals.css:86:1: At-rule without name
-    [at Input.error (turbopack:///[project]/foco-total/node_modules/postcss/lib/input.js:135:16)]
-    [at Parser.unnamedAtrule (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:603:22)]
-    [at Parser.atrule (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:40:12)]
-    [at Parser.parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parser.js:464:16)]
-    [at parse (turbopack:///[project]/foco-total/node_modules/postcss/lib/parse.js:11:12)]
-    [at new LazyResult (turbopack:///[project]/foco-total/node_modules/postcss/lib/lazy-result.js:165:16)]
-    [at Processor.process (turbopack:///[project]/foco-total/node_modules/postcss/lib/processor.js:53:14)]
-    [at transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:51)]
-    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:29)]
-    [at run (turbopack:///[turbopack-node]/ipc/evaluate.ts:115:11)]
-
-Import trace:
+Import traces:
   Client Component Browser:
-    ./foco-total/src/frontend/src/app/globals.css [Client Component Browser]
-    ./foco-total/src/frontend/src/app/layout.tsx [Server Component]
-[00:57:41.105] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:57:41.105] Server  LOG     🔑 Token encontrado: undefined
-[00:57:41.201] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:57:41.202] Server  LOG     🔑 Token encontrado: undefined
-[00:57:41.309] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:57:41.309] Server  LOG     🔑 Token encontrado: undefined
-[00:57:41.395] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:57:41.395] Server  LOG     🔑 Token encontrado: undefined
-[00:57:41.468] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[00:57:41.469] Server  LOG     🔑 Token encontrado: undefined
-[01:01:19.927] Server  LOG      ✓ Compiled in 470ms
-[01:03:01.432] Server  LOG      ✓ Compiled in 154ms
-[01:03:03.752] Server  LOG      ✓ Compiled in 313ms
-[01:03:10.170] Server  LOG      ✓ Compiled in 109ms
-[01:03:12.097] Server  LOG      ✓ Compiled in 161ms
-[01:03:53.716] Server  LOG      ✓ Compiled in 140ms
-[01:03:56.124] Server  LOG      ✓ Compiled in 228ms
-[01:04:11.104] Server  LOG      ✓ Compiled in 106ms
-[01:04:18.668] Server  LOG      ✓ Compiled in 237ms
-[01:04:25.351] Server  LOG      ✓ Compiled in 97ms
-[01:04:31.276] Server  LOG      ✓ Compiled in 161ms
-[01:04:31.450] Browser ERROR   Received `%s` for a non-boolean attribute `%s`.
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
 
-If you want to write it to the DOM, pass a string instead: %s="%s" or %s={value.toString()}. true cl cl true cl
-[01:04:33.167] Server  LOG      ✓ Compiled in 158ms
-[01:04:35.713] Server  LOG      ✓ Compiled in 114ms
-[01:04:37.934] Server  LOG      ✓ Compiled in 200ms
-[01:04:40.289] Server  LOG      ✓ Compiled in 161ms
-[01:04:43.120] Server  LOG      ✓ Compiled in 234ms
-[01:05:05.816] Server  LOG      ✓ Compiled in 88ms
-[01:05:08.332] Server  LOG      ✓ Compiled in 107ms
-[01:05:26.566] Server  LOG      ✓ Compiled in 152ms
-[01:05:35.130] Server  LOG      ✓ Compiled in 116ms
-[01:05:45.699] Server  LOG      ✓ Compiled in 122ms
-[01:05:48.523] Server  LOG      ✓ Compiled in 217ms
-[01:06:06.750] Server  LOG      ✓ Compiled in 177ms
-[01:06:09.804] Server  LOG      ✓ Compiled in 144ms
-[01:06:11.598] Server  LOG      ✓ Compiled in 106ms
-[01:06:17.145] Server  LOG      ✓ Compiled in 142ms
-[01:06:18.921] Server  LOG      ✓ Compiled in 145ms
-[01:06:23.716] Server  LOG      ✓ Compiled in 126ms
-[01:06:30.187] Server  LOG      ✓ Compiled in 184ms
-[01:07:10.569] Server  LOG      ✓ Compiled in 108ms
-[01:07:12.521] Server  LOG      ✓ Compiled in 129ms
-[01:07:14.439] Server  LOG      ✓ Compiled in 148ms
-[01:07:16.995] Server  LOG      ✓ Compiled in 168ms
-[01:07:35.851] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
-[01:07:35.852] Server  LOG     🔑 Token encontrado: undefined
-[01:07:36.853] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:07:40.238] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[01:07:40.238] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[01:08:02.258] Server  LOG      ✓ Compiled in 225ms
-[01:08:08.358] Server  LOG      ✓ Compiled in 138ms
-[01:08:32.428] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[01:08:32.428] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[01:09:18.566] Server  LOG      ✓ Compiled in 157ms
-[01:09:20.503] Server  LOG      ✓ Compiled in 150ms
-[01:09:26.530] Server  LOG      ✓ Compiled in 155ms
-[01:09:31.295] Server  LOG      ✓ Compiled in 120ms
-[01:09:52.845] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[01:09:52.845] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[01:10:03.342] Server  LOG      ✓ Compiled in 134ms
-[01:10:06.946] Server  LOG      ✓ Compiled in 117ms
-[01:10:09.432] Server  LOG      ✓ Compiled in 130ms
-[01:10:11.658] Server  LOG      ✓ Compiled in 281ms
-[01:10:29.761] Server  LOG      ✓ Compiled in 155ms
-[01:10:40.079] Server  LOG      ✓ Compiled in 183ms
-[01:10:50.169] Server  LOG      ✓ Compiled in 167ms
-[01:11:16.991] Server  LOG      ✓ Compiled in 136ms
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:01:37.365] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth.service'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:01:37.380] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth.service'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:01:37.386] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth.service'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:01:38.434] Browser ERROR   ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth.service'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[00:02:01.740] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:02:01.746] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:02:01.750] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:02:01.754] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:02:02.435] Browser ERROR   ./foco-total/src/frontend/src/app/(auth)/login/page.tsx:13:1
+Module not found: Can't resolve '@/services/auth'
+  11 | import { Alert, AlertDescription } from '@/components/ui/alert';
+  12 | import { validateEmail } from '@/lib/validations';
+> 13 | import { login } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 | export default function LoginPage() {
+  16 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/login/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[00:02:04.586] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /register
+[00:02:04.587] Server  LOG     🔑 Token encontrado: undefined
+[00:02:04.603] Server  LOG      ✓ Compiled in 129ms
+[00:03:10.919] Server  LOG        Reload env: .env
+[00:03:11.289] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /register
+[00:03:11.291] Server  LOG     🔑 Token encontrado: undefined
+[00:03:13.755] Server  LOG        Reload env: .env
+[00:03:14.080] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /register
+[00:03:14.082] Server  LOG     🔑 Token encontrado: undefined
+[00:05:23.398] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.415] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.440] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.463] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.498] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.504] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.518] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.525] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.533] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.541] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.556] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.572] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:23.586] Server  LOG      ✓ Compiled in 178ms
+[00:05:23.691] Browser ERROR   ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth.service'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth.service';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth.service' inside of [project]/foco-total/src/frontend
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[00:05:38.678] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.682] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.687] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.694] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.700] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.707] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.723] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.737] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.758] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.766] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.775] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.780] Server  ERROR    ⨯ ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:05:38.785] Server  LOG      ✓ Compiled in 123ms
+[00:05:38.911] Browser ERROR   ./foco-total/src/frontend/src/app/(auth)/register/page.tsx:20:1
+Module not found: Can't resolve '@/services/auth'
+  18 |   formatName 
+  19 | } from '@/lib/validations';
+> 20 | import { register } from '@/services/auth';
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  21 |
+  22 | export default function RegisterPage() {
+  23 |   const router = useRouter();
+
+Import map: aliased to relative './src/services/auth' inside of [project]/foco-total/src/frontend
+
+Import traces:
+  Client Component Browser:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component Browser]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Client Component SSR]
+    ./foco-total/src/frontend/src/app/(auth)/register/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[00:05:42.223] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /register
+[00:05:42.224] Server  LOG     🔑 Token encontrado: undefined
+[00:05:42.242] Server  LOG      ✓ Compiled in 141ms
+[00:05:54.876] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /api/auth/register
+[00:05:54.877] Server  LOG     🔑 Token encontrado: undefined
+[00:05:57.161] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /api/auth/register
+[00:05:57.162] Server  LOG     🔑 Token encontrado: undefined
+[00:05:58.071] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /api/auth/register
+[00:05:58.071] Server  LOG     🔑 Token encontrado: undefined
+[00:05:59.551] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /api/auth/register
+[00:05:59.552] Server  LOG     🔑 Token encontrado: undefined
+[00:08:01.769] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:08:01.770] Server  LOG     🔑 Token encontrado: undefined
+[00:08:03.032] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:08:09.034] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /api/auth/login
+[00:08:09.034] Server  LOG     🔑 Token encontrado: undefined
+[00:09:23.889] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
+[00:09:23.890] Server  LOG     🔑 Token encontrado: undefined
+[00:09:26.226] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:09:48.374] Server  LOG      ✓ Compiled in 114ms
+[00:09:53.144] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /tasks
+[00:09:53.145] Server  LOG     🔑 Token encontrado: undefined
+[00:09:53.159] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:09:53.159] Server  LOG     🔑 Token encontrado: undefined
+[00:09:53.486] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:09:55.091] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /api/auth/login
+[00:09:55.091] Server  LOG     🔑 Token encontrado: undefined
+[00:09:55.114] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:09:55.115] Server  LOG     🔑 Token encontrado: undefined
+[00:10:10.743] Server  ERROR    ⨯ Error: Could not parse module '[project]/foco-total/src/frontend/src/middleware.ts'
+
+Expected a semicolon
+[00:10:10.753] Server  LOG      ✓ Compiled in 155ms
+[00:10:12.441] Browser ERROR   ./foco-total/src/frontend/src/middleware.ts:41:2
+Parsing ecmascript source code failed
+  39 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg).*)',
+  40 |   ],
+> 41 | }J
+     |  ^
+
+Expected a semicolon
+[00:10:12.441] Browser ERROR   ./foco-total/src/frontend/src/middleware.ts:41:2
+Parsing ecmascript source code failed
+  39 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg).*)',
+  40 |   ],
+> 41 | }J
+     |  ^
+
+Expected a semicolon
+[00:10:12.442] Browser ERROR   ./foco-total/src/frontend/src/middleware.ts:41:2
+Parsing ecmascript source code failed
+  39 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg).*)',
+  40 |   ],
+> 41 | }J
+     |  ^
+
+Expected a semicolon
+[00:10:12.442] Browser ERROR   ./foco-total/src/frontend/src/middleware.ts:41:2
+Parsing ecmascript source code failed
+  39 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.svg).*)',
+  40 |   ],
+> 41 | }J
+     |  ^
+
+Expected a semicolon
+[00:10:13.116] Server  ERROR   Node.js fs rename failed after 101 retries with error Error: EPERM: operation not permitted, rename 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js.tmp.i1p8xjbfy7' -> 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js'
+[00:10:13.126] Server  ERROR   Error: EPERM: operation not permitted, rename 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js.tmp.i1p8xjbfy7' -> 'C:\Users\Carlos\Desktop\foco_total\foco-total\src\frontend\.next\dev\server\middleware-build-manifest.js'
+[00:10:14.520] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:14.521] Server  LOG     🔑 Token encontrado: undefined
+[00:10:14.634] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:14.635] Server  LOG     🔑 Token encontrado: undefined
+[00:10:14.762] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:14.763] Server  LOG     🔑 Token encontrado: undefined
+[00:10:14.866] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:14.867] Server  LOG     🔑 Token encontrado: undefined
+[00:10:14.966] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:14.967] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.047] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.048] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.138] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.138] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.248] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.249] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.371] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.372] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.554] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.555] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.679] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.680] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.758] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.759] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.846] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.846] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.917] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.918] Server  LOG     🔑 Token encontrado: undefined
+[00:10:15.987] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:15.988] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.070] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.070] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.152] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.152] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.225] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.225] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.294] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.295] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.362] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.362] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.424] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.425] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.492] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.492] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.555] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.556] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.624] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.624] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.698] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.698] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.760] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.761] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.823] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.824] Server  LOG     🔑 Token encontrado: undefined
+[00:10:16.903] Server  LOG     🔍 MIDDLEWARE EXECUTANDO: /login
+[00:10:16.904] Server  LOG     🔑 Token encontrado: undefined
+[00:10:17.209] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

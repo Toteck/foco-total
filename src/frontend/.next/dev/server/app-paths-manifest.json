@@ -1,6 +1,6 @@
 {
   "/(auth)/login/page": "app/(auth)/login/page.js",
-  "/(dashboard)/home/page": "app/(dashboard)/home/page.js",
+  "/(auth)/register/page": "app/(auth)/register/page.js",
   "/(dashboard)/tasks/page": "app/(dashboard)/tasks/page.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js"

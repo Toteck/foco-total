@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { validateEmail } from '@/lib/validations';
+import { login } from '@/services/authService';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -64,38 +65,26 @@ export default function LoginPage() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email.trim().toLowerCase(),
-          password,
-        }),
+      // Usar a função login do service
+      const data = await login({
+        email: email.trim().toLowerCase(),
+        password,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Email ou senha incorretos');
-      }
-
-      // ✅ Salvar token em COOKIE (não localStorage)
-      if (data.token) {
-        Cookies.set('token', data.token, { 
-          expires: 7, // 7 dias
-          sameSite: 'lax',
-          secure: process.env.NODE_ENV === 'production'
-        });
-        
-        // Também salvar user no localStorage se precisar
-        localStorage.setItem('user', JSON.stringify(data.user));
-      }
+      // Salvar token em COOKIE
+      Cookies.set('token', data.token, { 
+        expires: 7, // 7 dias
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+      });
+      
+      // Salvar token no localStorage também (para requisições autenticadas)
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
 
       // Redirecionar para a página principal
       router.push('/tarefas');
-      router.refresh(); // Força refresh para o middleware detectar o cookie
+      router.refresh();
       
     } catch (err: any) {
       setErrors({ general: err.message || 'Erro ao conectar com o servidor' });

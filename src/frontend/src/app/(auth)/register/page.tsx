@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,6 +17,7 @@ import {
   sanitizeNameInput,
   formatName 
 } from '@/lib/validations';
+import { register } from '@/services/authService';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -106,30 +108,31 @@ export default function RegisterPage() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formatName(formData.name), // Formata nome antes de enviar
-          email: formData.email.trim().toLowerCase(),
-          password: formData.password,
-        }),
+      // Usar a função register do service
+      const data = await register({
+        name: formatName(formData.name),
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Erro ao criar conta');
-      }
+      // Salvar token em COOKIE
+      Cookies.set('token', data.token, { 
+        expires: 7,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+      });
+      
+      // Salvar token no localStorage também
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
 
       // Mostrar mensagem de sucesso
       setSuccess(true);
 
       // Redirecionar após 2 segundos
       setTimeout(() => {
-        router.push('/login');
+        router.push('/tarefas');
+        router.refresh();
       }, 2000);
       
     } catch (err: any) {

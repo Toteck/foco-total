@@ -225,7 +225,7 @@ export default function HomePage() {
                         <Button 
                           onClick={() => addTask(column.id)} 
                           size="sm" 
-                          className="bg-teal-900 hover:bg-teal-800 flex-shrink-0"
+                          className="bg-teal-700 hover:bg-teal-800 flex-shrink-0"
                         >
                           <Plus className="h-4 w-4" />
                         </Button>
@@ -258,7 +258,7 @@ export default function HomePage() {
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuItem onClick={() => deleteTask(column.id, task.id)} className="text-red-600">
+                              <DropdownMenuItem onClick={() => deleteTask(column.id, task.id)} className="bg-rose-50 text-red-600 ">
                                 Excluir
                               </DropdownMenuItem>
                             </DropdownMenuContent>

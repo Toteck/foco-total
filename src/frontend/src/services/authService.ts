@@ -1,4 +1,5 @@
 import { API_URL } from '@/lib/api';
+import Cookies from 'js-cookie';
 
 export interface LoginData {
   email: string;
@@ -56,9 +57,23 @@ export async function register(data: RegisterData): Promise<AuthResponse> {
   return response.json();
 }
 
+// Função para pegar o token (de cookie ou localStorage)
+export function getToken(): string | undefined {
+  // Tenta pegar do cookie primeiro (para SSR)
+  const cookieToken = Cookies.get('token');
+  if (cookieToken) return cookieToken;
+  
+  // Fallback para localStorage (client-side)
+  if (typeof window !== 'undefined') {
+    return localStorage.getItem('token') || undefined;
+  }
+  
+  return undefined;
+}
+
 // Função para fazer requisições autenticadas
 export async function fetchWithAuth(url: string, options: RequestInit = {}) {
-  const token = localStorage.getItem('token');
+  const token = getToken();
   
   const headers = {
     'Content-Type': 'application/json',
@@ -72,9 +87,8 @@ export async function fetchWithAuth(url: string, options: RequestInit = {}) {
   });
 
   if (response.status === 401) {
-    // Token expirado - redirecionar para login
-    localStorage.removeItem('token');
-    window.location.href = '/login';
+    // Token expirado - fazer logout
+    logout();
     throw new Error('Sessão expirada');
   }
 
@@ -83,9 +97,14 @@ export async function fetchWithAuth(url: string, options: RequestInit = {}) {
 
 // Função de Logout
 export function logout() {
-  // Remove token e dados do usuário
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
+  // Remove token do cookie
+  Cookies.remove('token');
+  
+  // Remove token e dados do usuário do localStorage
+  if (typeof window !== 'undefined') {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+  }
   
   // Redireciona para login
   window.location.href = '/login';

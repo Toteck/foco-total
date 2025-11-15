@@ -22,7 +22,7 @@ export function middleware(request) {
   )
   
   // Se não é rota pública e não tem token, redireciona
-  if (!isPublicRoute && token) {
+  if (!isPublicRoute && !token) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
   
