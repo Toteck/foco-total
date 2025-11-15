@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 const asyncHandler = require('../middlewares/asyncHandler');
 const { protect } = require('../middlewares/authMiddleware');
+const validate = require('../middlewares/validate');
+const { createGoalSchema, updateGoalSchema } = require('../validations/goalSchemas');
+const { createLimiter } = require('../middlewares/rateLimiter');
 const {
   getGoals,
   getGoalById,
@@ -24,10 +27,10 @@ router.get('/:id/tasks', asyncHandler(getGoalTasks));
 router.get('/:id', asyncHandler(getGoalById));
 
 // POST /goals - Criar nova meta
-router.post('/', asyncHandler(createGoal));
+router.post('/', createLimiter, validate(createGoalSchema), asyncHandler(createGoal));
 
 // PATCH /goals/:id - Atualizar meta existente
-router.patch('/:id', asyncHandler(updateGoal));
+router.patch('/:id', validate(updateGoalSchema), asyncHandler(updateGoal));
 
 // DELETE /goals/:id - Excluir meta
 router.delete('/:id', asyncHandler(deleteGoal));
