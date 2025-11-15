@@ -1,4 +1,5 @@
 const { PrismaClient } = require('@prisma/client');
+const asyncHandler = require('../middlewares/asyncHandler');
 
 // Criar instância do Prisma com tratamento de erro
 const prisma = new PrismaClient({
@@ -14,14 +15,12 @@ prisma.$connect()
   });
 
 // GET /goals - Listar todas as metas
-const getGoals = async (req, res) => {
-  const { userId } = req.query;
-
-  const where = {};
-  if (typeof userId === 'string' && userId.trim() !== '') where.userId = userId;
+const getGoals = asyncHandler (async (req, res) => {
+  const userId = req.user.id; 
+  
 
   const goals = await prisma.goal.findMany({
-    where,
+    where : { userId },
     include: {
       user: {
         select: { id: true, name: true, email: true }
@@ -36,14 +35,15 @@ const getGoals = async (req, res) => {
   // Garantir que sempre haja a propriedade tasks (mesmo vazia)
   const normalized = goals.map(g => ({ ...g, tasks: g.tasks || [] }));
   res.json(normalized);
-};
+});
 
 // GET /goals/:id - Buscar meta por ID
-const getGoalById = async (req, res) => {
+const getGoalById = asyncHandler(async (req, res)=> {
+  const userId = req.user.id; 
   const { id } = req.params;
   
-  const goal = await prisma.goal.findUnique({
-    where: { id },
+  const goal = await prisma.goal.findFirst({
+    where: { id, userId },
     include: {
       user: {
         select: { id: true, name: true, email: true }
@@ -59,19 +59,17 @@ const getGoalById = async (req, res) => {
   }
   
   res.json(goal);
-};
+});
 
 // POST /goals - Criar nova meta
-const createGoal = async (req, res) => {
-  const { title, description, target, deadline, userId } = req.body;
+const createGoal = asyncHandler(async (req, res) => {
+   const userId = req.user.id;
+   const { title, description, target, deadline } = req.body;
+   
   
   // Validações
   if (!title || title.trim() === '') {
     return res.status(400).json({ error: 'O campo "title" é obrigatório e não pode estar vazio' });
-  }
-  
-  if (!userId || userId.trim() === '') {
-    return res.status(400).json({ error: 'O campo "userId" é obrigatório' });
   }
   
   if (target !== undefined && target !== null) {
@@ -107,10 +105,11 @@ const createGoal = async (req, res) => {
   });
   
   res.status(201).json(goal);
-};
+});
 
 // PATCH /goals/:id - Atualizar meta
-const updateGoal = async (req, res) => {
+const updateGoal = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
   const { id } = req.params;
   const { title, description, target, current, deadline, completed } = req.body;
   
@@ -142,8 +141,8 @@ const updateGoal = async (req, res) => {
   }
   
   // Verificar se a meta existe
-  const goalExists = await prisma.goal.findUnique({ where: { id } });
-  if (!goalExists) {
+  const goalExists = await prisma.goal.findFirst({ where: { id, userId } });
+   if (!goalExists) {
     return res.status(404).json({ error: 'Meta não encontrada' });
   }
   
@@ -165,32 +164,33 @@ const updateGoal = async (req, res) => {
   });
   
   res.json(goal);
-};
+});
 
 // DELETE /goals/:id - Excluir meta
-const deleteGoal = async (req, res) => {
+const deleteGoal = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
   const { id } = req.params;
   
   // Verificar se a meta existe
-  const goalExists = await prisma.goal.findUnique({ where: { id } });
-  if (!goalExists) {
+  const goalExists = await prisma.goal.findFirst({ where: { id, userId } });
+   if (!goalExists ) { 
     return res.status(404).json({ error: 'Meta não encontrada' });
   }
   
   await prisma.goal.delete({
-    where: { id }
-  });
+    where: { id }});
   
   res.status(204).send();
-};
+});
 
 // GET /goals/:id/tasks - Listar tarefas de uma meta específica
-const getGoalTasks = async (req, res) => {
+const getGoalTasks = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
   const { id } = req.params;
   
   // Verificar se a meta existe
-  const goalExists = await prisma.goal.findUnique({ where: { id } });
-  if (!goalExists) {
+  const goalExists = await prisma.goal.findFirst({ where: { id, userId } });
+   if (!goalExists) {
     return res.status(404).json({ error: 'Meta não encontrada' });
   }
   
@@ -205,7 +205,7 @@ const getGoalTasks = async (req, res) => {
   });
   
   res.json(tasks);
-};
+});
 
 module.exports = {
   getGoals,
