@@ -5,6 +5,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var cors = require('cors');
+var helmet = require('helmet');
 
 // Importar rotas
 var indexRouter = require('./routes/index');
@@ -13,16 +14,61 @@ var tasksRouter = require('./routes/tasks');
 var goalsRouter = require('./routes/goals');
 var authRouter = require('./routes/auth');
 
+// Importar rate limiters
+const { apiLimiter } = require('./middlewares/rateLimiter');
+
+// Importar configuração do Swagger
+let setupSwagger;
+try {
+  setupSwagger = require('./config/swagger');
+} catch (err) {
+  console.log('⚠️ Swagger não carregado:', err.message);
+}
+
 var app = express();
 console.log('✅ App carregado com sucesso');
 
+// Configurar Swagger
+if (setupSwagger) {
+  try {
+    setupSwagger(app);
+  } catch (err) {
+    console.log('⚠️ Erro ao configurar Swagger:', err.message);
+  }
+}
+
+// Configuração de segurança
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'"],
+      imgSrc: ["'self'", 'data:', 'https:'],
+    },
+  },
+  crossOriginEmbedderPolicy: false,
+}));
+
+// Configuração de CORS
+const corsOptions = {
+  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  credentials: true,
+  optionsSuccessStatus: 200,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
 // Middlewares
-app.use(cors()); // Habilitar CORS para o frontend
+app.use(cors(corsOptions));
 app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: false, limit: '10mb' }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Aplicar rate limiting geral
+app.use('/api/', apiLimiter);
 
 // Rota de Health Check
 app.get('/health', (req, res) => {
@@ -53,11 +99,11 @@ app.use(function (err, req, res, next) {
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  res.status(err.status || 500).json({
-    error: {
-      message: err.message,
-      status: err.status || 500,
-    },
+  const statusCode = err.statusCode || err.status || 500;
+
+  res.status(statusCode).json({
+    error: err.message || 'Internal Server Error',
+    ...(req.app.get('env') === 'development' && { stack: err.stack })
   });
 });
 
