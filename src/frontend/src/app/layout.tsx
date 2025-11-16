@@ -8,8 +8,8 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "TaskFlow - Gerenciador de Tarefas",
-  description: "Gerencie suas tarefas de forma eficiente",
+  title: "Foco Total - Gerenciador de Objetivos e Metas",
+  description: "Gerencie suas Objetivos de forma eficiente",
 };
 
 export default function RootLayout({
