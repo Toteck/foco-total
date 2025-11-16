@@ -10,10 +10,10 @@ export default function HomePage() {
   useEffect(() => {
     // Verifica se está logado
     const token = localStorage.getItem('token');
-    
+
     if (token) {
       // Se está logado, vai para tarefas
-      router.push('/tarefas');
+      router.push('/tasks');
     } else {
       // Se não está logado, vai para login
       router.push('/login');

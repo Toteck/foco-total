@@ -10,6 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { validateEmail } from '@/lib/validations';
+import { login } from '@/services/authService';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,7 +24,7 @@ export default function LoginPage() {
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
-    
+
     if (errors.email) {
       setErrors(prev => ({ ...prev, email: undefined }));
     }
@@ -31,7 +33,7 @@ export default function LoginPage() {
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setPassword(value);
-    
+
     if (errors.password) {
       setErrors(prev => ({ ...prev, password: undefined }));
     }
@@ -39,16 +41,16 @@ export default function LoginPage() {
 
   const validateForm = (): boolean => {
     const newErrors: { email?: string; password?: string } = {};
-    
+
     const emailValidation = validateEmail(email);
     if (!emailValidation.isValid) {
       newErrors.email = emailValidation.error;
     }
-    
+
     if (password.length === 0) {
       newErrors.password = 'Senha é obrigatória';
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -56,47 +58,34 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
-    
+
     if (!validateForm()) {
       return;
     }
-    
+
     setIsLoading(true);
-    
+
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email.trim().toLowerCase(),
-          password,
-        }),
+      // Usando o authService em vez de fetch direto
+      const response = await login({
+        email: email.trim().toLowerCase(),
+        password,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Email ou senha incorretos');
-      }
-
       // ✅ Salvar token em COOKIE (não localStorage)
-      if (data.token) {
-        Cookies.set('token', data.token, { 
-          expires: 7, // 7 dias
-          sameSite: 'lax',
-          secure: process.env.NODE_ENV === 'production'
-        });
-        
-        // Também salvar user no localStorage se precisar
-        localStorage.setItem('user', JSON.stringify(data.user));
-      }
+      Cookies.set('token', response.token, {
+        expires: 7, // 7 dias
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+      });
+
+      // Também salvar user no localStorage se precisar
+      localStorage.setItem('user', JSON.stringify(response.user));
 
       // Redirecionar para a página principal
-      router.push('/tarefas');
+      router.push('/tasks');
       router.refresh(); // Força refresh para o middleware detectar o cookie
-      
+
     } catch (err: any) {
       setErrors({ general: err.message || 'Erro ao conectar com o servidor' });
     } finally {
@@ -105,8 +94,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
-      <Card className="w-full max-w-sm shadow-sm border-none">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4" style={{ background: 'linear-gradient(to right, #C4375F, #8B4968, #5A5A70, #3D6B6E, #2A7A6C)' }}>
+      <Card className="bg-[var(--color-bg-card)] w-full max-w-sm shadow-lg z-10 border-none">
         <CardHeader className="space-y-1 pb-2 pt-4">
           <div className="flex justify-center mb-1">
             <div className="w-12 h-12 bg-teal-900 rounded-2xl flex items-center justify-center">
@@ -140,16 +129,15 @@ export default function LoginPage() {
                 placeholder="seu@email.com"
                 value={email}
                 onChange={handleEmailChange}
-                className={`h-10 rounded-lg text-sm ${
-                  errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
-                }`}
+                className={`h-10 rounded-lg text-sm ${errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
+                  }`}
                 required
               />
               {errors.email && (
                 <p className="text-xs text-red-600 mt-1">{errors.email}</p>
               )}
             </div>
-            
+
             <div className="space-y-1">
               <Label htmlFor="password" className="text-xs font-medium text-gray-900">
                 Senha
@@ -161,9 +149,8 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={handlePasswordChange}
-                  className={`h-10 rounded-lg pr-10 text-sm ${
-                    errors.password ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`h-10 rounded-lg pr-10 text-sm ${errors.password ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
+                    }`}
                   required
                 />
                 <button
@@ -183,7 +170,7 @@ export default function LoginPage() {
               )}
             </div>
 
-            <Button 
+            <Button
               type="submit"
               className="w-full h-10 bg-teal-900 hover:bg-teal-800 text-white rounded-lg font-medium text-sm"
               disabled={isLoading}
@@ -199,6 +186,13 @@ export default function LoginPage() {
           </form>
         </CardContent>
       </Card>
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
+        <div className="flex items-center gap-2">
+          <Image src={"./logo-grupoboticario.svg"} alt='logo grupo boticário' width={100} height={100}></Image>
+        </div>
+      </div>
+
     </div>
   );
 }

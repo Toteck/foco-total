@@ -1,5 +1,5 @@
+import Cookies from 'js-cookie';
 import { API_URL } from '@/lib/api';
-
 export interface LoginData {
   email: string;
   password: string;
@@ -24,9 +24,7 @@ export interface AuthResponse {
 export async function login(data: LoginData): Promise<AuthResponse> {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
 
@@ -35,16 +33,26 @@ export async function login(data: LoginData): Promise<AuthResponse> {
     throw new Error(error.message || 'Erro ao fazer login');
   }
 
-  return response.json();
+  const result = await response.json();
+
+  // Salvar automaticamente
+  Cookies.set('token', result.token, {
+    expires: 7,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production'
+  });
+
+  localStorage.setItem('token', result.token);
+  localStorage.setItem('user', JSON.stringify(result.user));
+
+  return result;
 }
 
 // Função de Registro
 export async function register(data: RegisterData): Promise<AuthResponse> {
   const response = await fetch(`${API_URL}/auth/register`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
 
@@ -53,40 +61,27 @@ export async function register(data: RegisterData): Promise<AuthResponse> {
     throw new Error(error.message || 'Erro ao criar conta');
   }
 
-  return response.json();
-}
+  const result = await response.json();
 
-// Função para fazer requisições autenticadas
-export async function fetchWithAuth(url: string, options: RequestInit = {}) {
-  const token = localStorage.getItem('token');
-  
-  const headers = {
-    'Content-Type': 'application/json',
-    ...(token && { Authorization: `Bearer ${token}` }),
-    ...options.headers,
-  };
-
-  const response = await fetch(`${API_URL}${url}`, {
-    ...options,
-    headers,
+  Cookies.set('token', result.token, {
+    expires: 7,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production'
   });
 
-  if (response.status === 401) {
-    // Token expirado - redirecionar para login
-    localStorage.removeItem('token');
-    window.location.href = '/login';
-    throw new Error('Sessão expirada');
-  }
+  localStorage.setItem('token', result.token);
+  localStorage.setItem('user', JSON.stringify(result.user));
 
-  return response;
+  return result;
 }
 
 // Função de Logout
 export function logout() {
   // Remove token e dados do usuário
+  Cookies.remove('token');
   localStorage.removeItem('token');
   localStorage.removeItem('user');
-  
+
   // Redireciona para login
   window.location.href = '/login';
 }
