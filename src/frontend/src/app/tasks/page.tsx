@@ -13,6 +13,7 @@ import { goalService } from '@/services/goalService';
 import { taskService } from '@/services/taskService';
 import { logout } from '@/services/authService';
 import type { GoalWithRelations, TaskWithRelations, CreateTaskDTO, UpdateTaskDTO, CreateGoalDTO, UpdateGoalDTO, Status } from '@/types';
+import { SearchBar } from '@/components/layout/SearchBar';
 
 type DeleteType = { type: 'tarefa' | 'objetivo'; id: string; goalId?: string } | null;
 
@@ -28,6 +29,8 @@ export default function TasksPage() {
   const [selectedGoal, setSelectedGoal] = useState<GoalWithRelations | null>(null);
   const [currentGoalId, setCurrentGoalId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<DeleteType>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   // Carregar usuário do localStorage
   useEffect(() => {
@@ -243,6 +246,16 @@ export default function TasksPage() {
             <Plus className="h-5 w-5 mr-2" />
             Adicionar Objetivo
           </Button>
+        </div>
+
+        {/* Search Bar */}
+        <div className="mb-5">
+          <SearchBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            statusFilter={statusFilter}
+            onStatusChange={setStatusFilter}
+          />
         </div>
 
         {/* Goals List */}
