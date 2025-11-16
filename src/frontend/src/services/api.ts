@@ -1,3 +1,4 @@
+import Cookies from 'js-cookie';
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export class ApiError extends Error {
@@ -11,7 +12,27 @@ export class ApiError extends Error {
     }
 }
 
+const getAuthHeaders = (): HeadersInit => {
+
+    const token = Cookies.get('token') || localStorage.getItem('token');
+
+    return {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` }),
+    };
+};
+
+
 const handleResponse = async <T>(response: Response): Promise<T | null> => {
+
+    if (response.status === 401) {
+        Cookies.remove('token');
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login';
+        throw new ApiError('Sessão expirada', 401, {});
+    }
+
     if (!response.ok) {
         const error = await response.json().catch(() => ({ error: 'Erro desconhecido' }));
         throw new ApiError(
@@ -37,20 +58,18 @@ export const api = {
 
         const response = await fetch(url, {
             method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: getAuthHeaders(),
         });
 
         return handleResponse<T>(response) as Promise<T>;
     },
 
     post: async <T>(endpoint: string, data: any): Promise<T> => {
+        console.log("endpoint: ", endpoint)
+        console.log("data", data)
         const response = await fetch(`${API_URL}${endpoint}`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: getAuthHeaders(),
             body: JSON.stringify(data),
         });
 
@@ -60,9 +79,7 @@ export const api = {
     patch: async <T>(endpoint: string, data: any): Promise<T> => {
         const response = await fetch(`${API_URL}${endpoint}`, {
             method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: getAuthHeaders(),
             body: JSON.stringify(data),
         });
 
@@ -72,9 +89,7 @@ export const api = {
     delete: async (endpoint: string): Promise<null> => {
         const response = await fetch(`${API_URL}${endpoint}`, {
             method: 'DELETE',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: getAuthHeaders(),
         });
 
         return handleResponse<null>(response);
