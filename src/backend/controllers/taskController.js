@@ -14,6 +14,38 @@ prisma.$connect()
     console.error('💡 Verifique se o PostgreSQL está rodando e as credenciais no .env');
   });
 
+/**
+ * Atualiza automaticamente o status 'completed' de um Goal
+ * baseado no status de suas tasks
+ */
+async function updateGoalCompletionStatus(goalId) {
+  if (!goalId) return; // Se não tem goalId, não faz nada
+
+  // Buscar todas as tasks do goal
+  const tasks = await prisma.task.findMany({
+    where: { goalId },
+    select: { status: true }
+  });
+
+  // Se não tem tasks, o goal não pode estar completo
+  if (tasks.length === 0) {
+    await prisma.goal.update({
+      where: { id: goalId },
+      data: { completed: false }
+    });
+    return;
+  }
+
+  // Verificar se TODAS as tasks estão COMPLETED
+  const allCompleted = tasks.every(task => task.status === 'COMPLETED');
+
+  // Atualizar o goal
+  await prisma.goal.update({
+    where: { id: goalId },
+    data: { completed: allCompleted }
+  });
+}
+
 // GET /tasks - Listar todas as tarefas
 const getTasks = asyncHandler(async (req, res) => {
   const userId = req.user.id;
@@ -26,11 +58,11 @@ const getTasks = asyncHandler(async (req, res) => {
 
   // Montar filtro de forma robusta
   const where = { userId };
- if (status) where.status = status;
- if (goalId) where.goalId = goalId;
+  if (status) where.status = status;
+  if (goalId) where.goalId = goalId;
 
   const tasks = await prisma.task.findMany({
-    where, 
+    where,
     include: {
       user: {
         select: { id: true, name: true, email: true }
@@ -49,7 +81,7 @@ const getTasks = asyncHandler(async (req, res) => {
 const getTaskById = asyncHandler(async (req, res) => {
   const userId = req.user.id;
   const { id } = req.params;
-  
+
   const task = await prisma.task.findFirst({
     where: { id, userId },
     include: {
@@ -61,12 +93,12 @@ const getTaskById = asyncHandler(async (req, res) => {
       },
     }
   });
-  
+
   if (!task) {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
 
   }
-  
+
   res.json(task);
 });
 
@@ -74,27 +106,27 @@ const getTaskById = asyncHandler(async (req, res) => {
 const createTask = asyncHandler(async (req, res) => {
   const userId = req.user.id;
   const { title, description, status, dueDate, goalId } = req.body;
-  
+
   // Validações
   if (!title || title.trim() === '') {
     return res.status(400).json({ error: 'O campo "title" é obrigatório e não pode estar vazio' });
-    
+
   }
-  
+
   if (status && !['PENDING', 'COMPLETED'].includes(status)) {
     return res.status(400).json({ error: 'O campo "status" deve ser "PENDING" ou "COMPLETED"' });
   }
-  
+
   if (dueDate && isNaN(Date.parse(dueDate))) {
     return res.status(400).json({ error: 'O campo "dueDate" deve ser uma data válida no formato ISO 8601' });
   }
-  
+
   // Verificar se o usuário existe
   const userExists = await prisma.user.findUnique({ where: { id: userId } });
   if (!userExists) {
     return res.status(404).json({ error: 'Usuário não encontrado' });
   }
-  
+
   // Verificar se a meta existe (se goalId foi fornecido)
   if (goalId) {
     const goalExists = await prisma.goal.findUnique({ where: { id: goalId } });
@@ -102,7 +134,7 @@ const createTask = asyncHandler(async (req, res) => {
       return res.status(404).json({ error: 'Meta não encontrada' });
     }
   }
-  
+
   const task = await prisma.task.create({
     data: {
       title: title.trim(),
@@ -121,7 +153,12 @@ const createTask = asyncHandler(async (req, res) => {
       }
     }
   });
-  
+
+  // Atualizar status da meta associada, se aplicável
+  if (goalId) {
+    await updateGoalCompletionStatus(goalId);
+  }
+
   res.status(201).json(task);
 });
 
@@ -130,26 +167,26 @@ const updateTask = asyncHandler(async (req, res) => {
   const userId = req.user.id;
   const { id } = req.params;
   const { title, description, status, dueDate, goalId } = req.body;
-  
+
   // Validações
   if (title !== undefined && (title === '' || (typeof title === 'string' && title.trim() === ''))) {
     return res.status(400).json({ error: 'O campo "title" não pode estar vazio' });
   }
-  
+
   if (status && !['PENDING', 'COMPLETED'].includes(status)) {
     return res.status(400).json({ error: 'O campo "status" deve ser "PENDING" ou "COMPLETED"' });
   }
-  
+
   if (dueDate !== undefined && dueDate !== null && dueDate !== '' && isNaN(Date.parse(dueDate))) {
     return res.status(400).json({ error: 'O campo "dueDate" deve ser uma data válida no formato ISO 8601' });
   }
-  
+
   // Verificar se a tarefa existe
-  const taskExists = await prisma.task.findFirst({ where: { id , userId } });
+  const taskExists = await prisma.task.findFirst({ where: { id, userId } });
   if (!taskExists) {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
   }
-  
+
   // Verificar se a meta existe (se goalId foi fornecido e não é null)
   if (goalId !== undefined && goalId !== null) {
     const goalExists = await prisma.goal.findUnique({ where: { id: goalId } });
@@ -157,7 +194,7 @@ const updateTask = asyncHandler(async (req, res) => {
       return res.status(404).json({ error: 'Meta não encontrada' });
     }
   }
-  
+
   // Preparar dados para atualização
   const updateData = {};
   if (title) updateData.title = title.trim();
@@ -165,7 +202,13 @@ const updateTask = asyncHandler(async (req, res) => {
   if (status) updateData.status = status;
   if (dueDate !== undefined) updateData.dueDate = dueDate ? new Date(dueDate) : null;
   if (goalId !== undefined) updateData.goalId = goalId; // Permite null explicitamente
-  
+
+  // Capturar o goalId antigo antes da atualização
+  const oldTask = await prisma.task.findFirst({
+    where: { id, userId },
+    select: { goalId: true }
+  });
+
   const task = await prisma.task.update({
     where: { id },
     data: updateData,
@@ -178,25 +221,47 @@ const updateTask = asyncHandler(async (req, res) => {
       }
     }
   });
-  
+
+  // Atualizar status das metas associadas, se aplicável
+  if (status || goalId !== undefined) {
+    // Atualizar o goal antigo (se tinha)
+    if (oldTask?.goalId) {
+      await updateGoalCompletionStatus(oldTask.goalId);
+    }
+
+    // Atualizar o goal novo (se tem)
+    if (task.goalId) {
+      await updateGoalCompletionStatus(task.goalId);
+    }
+  }
+
   res.json(task);
 });
 
 // DELETE /tasks/:id - Excluir tarefa
 const deleteTask = asyncHandler(async (req, res) => {
-    const userId = req.user.id;
+  const userId = req.user.id;
   const { id } = req.params;
-  
-  // Verificar se a tarefa existe
-  const taskExists = await prisma.task.findFirst({ where: { id, userId } });
+
+  // Verificar se a tarefa existe e PEGAR O GOALID
+  const taskExists = await prisma.task.findFirst({
+    where: { id, userId },
+    select: { goalId: true } // ADICIONAR select
+  });
+
   if (!taskExists) {
     return res.status(404).json({ error: 'Tarefa não encontrada' });
   }
-  
+
   await prisma.task.delete({
     where: { id }
   });
-  
+
+  // ADICIONAR: Atualizar o goal se a task estava associada a um
+  if (taskExists.goalId) {
+    await updateGoalCompletionStatus(taskExists.goalId);
+  }
+
   res.status(204).send();
 });
 
