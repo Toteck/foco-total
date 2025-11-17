@@ -161,32 +161,6 @@ const createGoal = asyncHandler(async (req, res) => {
   res.status(201).json(goal);
 });
 
-async function updateGoalCompletionStatus(goalId) {
-  // Buscar todas as tasks do goal
-  const tasks = await prisma.task.findMany({
-    where: { goalId },
-    select: { status: true }
-  });
-
-  // Se não tem tasks, o goal não pode estar completo
-  if (tasks.length === 0) {
-    await prisma.goal.update({
-      where: { id: goalId },
-      data: { completed: false }
-    });
-    return;
-  }
-
-  // Verificar se TODAS as tasks estão COMPLETED
-  const allCompleted = tasks.every(task => task.status === 'COMPLETED');
-
-  // Atualizar o goal
-  await prisma.goal.update({
-    where: { id: goalId },
-    data: { completed: allCompleted }
-  });
-}
-
 
 // PATCH /goals/:id - Atualizar meta
 const updateGoal = asyncHandler(async (req, res) => {
