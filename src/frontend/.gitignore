@@ -1,0 +1,81 @@
+###############################################
+# Monorepo Git Ignore - foco-total
+# Backend (Express/Prisma) + Frontend (Next.js)
+# Keep examples & schema; exclude secrets, builds
+###############################################
+
+## Dependencies & Package Managers
+node_modules/
+/.pnp
+.pnp.*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+## Build / Output Artifacts
+dist/
+build/
+/.next/
+out/
+.turbo/
+.vercel/
+
+## Coverage & Cache
+coverage/
+**/.cache/
+jest-cache/
+jest-results.json
+
+## Prisma
+# Generated client
+prisma/generated/
+# SQLite dev files (if used)
+*.db
+*.db-journal
+
+## Logs & Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+## Environment Secrets (keep examples)
+.env
+.env.local
+.env.*.local
+.env.test
+.env.development.local
+.env.production.local
+!*.env.example
+
+## OS / Editor / Misc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.pem
+
+## TypeScript / Build Info
+*.tsbuildinfo
+next-env.d.ts
+
+## Optional backups / dumps
+*.sql
+dump/*.sql
+
+## Temporary files
+*.swp
+*.un~
+*.bak
+
+###############################################
+# END
+###############################################
