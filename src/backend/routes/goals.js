@@ -8,7 +8,8 @@ const {
   createGoal,
   updateGoal,
   deleteGoal,
-  getGoalTasks
+  getGoalTasks,
+  searchGoals
 } = require('../controllers/goalController');
 
 // Aplicar middleware de autenticação a todas as rotas abaixo
@@ -16,7 +17,8 @@ router.use(protect);
 
 // GET /goals - Listar todas as metas (com filtro opcional por userId)
 router.get('/', asyncHandler(getGoals));
-
+// GET /goals/search - Buscar metas por título ou descrição
+router.get('/search', asyncHandler(searchGoals)); // Buscar Objetivos por Título e Status
 // GET /goals/:id/tasks - Listar tarefas de uma meta específica (ANTES de /:id)
 router.get('/:id/tasks', asyncHandler(getGoalTasks));
 

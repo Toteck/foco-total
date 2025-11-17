@@ -29,14 +29,9 @@ export function GoalCard({
     onDeleteTask,
 }: GoalCardProps) {
     // Calculate progress
-    const completedTasks = goal.tasks.filter((t) => t.status === 'COMPLETED').length;
-    const totalTasks = goal.tasks.length;
-    const progressPercentage =
-        goal.target && goal.target > 0
-            ? Math.min((completedTasks / goal.target) * 100, 100)
-            : totalTasks > 0
-                ? (completedTasks / totalTasks) * 100
-                : 0;
+    const current = goal.current || 0;
+    const target = goal.target || goal.tasks.length;
+    const progressPercentage = target > 0 ? Math.min((current / target) * 100, 100) : 0;
 
     // Format deadline
     const formatDeadline = (date: Date | string) => {
@@ -97,21 +92,20 @@ export function GoalCard({
             </div>
 
             {/* Progress Bar */}
-            {(goal.target || totalTasks > 0) && (
+            {target > 0 && (
                 <div className="mt-4">
                     <div className="h-2 bg-[var(--color-border)] rounded-full overflow-hidden">
                         <div
                             className="h-full bg-gradient-to-r from-[var(--color-primary-light)] to-[var(--color-success)] 
-                       transition-all duration-500 ease-out"
+                   transition-all duration-500 ease-out"
                             style={{ width: `${progressPercentage}%` }}
                         />
                     </div>
                     <p className="text-xs text-[var(--color-text-muted)] text-right mt-2">
-                        {completedTasks} de {goal.target || totalTasks} tarefas concluídas
+                        {current} de {target} tarefas concluídas
                     </p>
                 </div>
             )}
-
             {/* Deadline Badge */}
             {goal.deadline && (
                 <div className="inline-flex items-center gap-1 bg-[var(--color-bg-light)] 

@@ -13,6 +13,7 @@ import { goalService } from '@/services/goalService';
 import { taskService } from '@/services/taskService';
 import { logout } from '@/services/authService';
 import type { GoalWithRelations, TaskWithRelations, CreateTaskDTO, UpdateTaskDTO, CreateGoalDTO, UpdateGoalDTO, Status } from '@/types';
+import { SearchBar } from '@/components/layout/SearchBar';
 
 type DeleteType = { type: 'tarefa' | 'objetivo'; id: string; goalId?: string } | null;
 
@@ -28,6 +29,11 @@ export default function TasksPage() {
   const [selectedGoal, setSelectedGoal] = useState<GoalWithRelations | null>(null);
   const [currentGoalId, setCurrentGoalId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<DeleteType>(null);
+
+  // Estados do SearchBar
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+
 
   // Carregar usuário do localStorage
   useEffect(() => {
@@ -46,6 +52,13 @@ export default function TasksPage() {
     }
   }, [user]);
 
+  // ✅ NOVO: Buscar apenas quando o filtro de status mudar
+  useEffect(() => {
+    if (user) {
+      handleSearch();
+    }
+  }, [statusFilter]);
+
   const loadGoals = async () => {
     try {
       setIsLoading(true);
@@ -58,11 +71,42 @@ export default function TasksPage() {
     }
   };
 
+  // Função de busca manual
+  const handleSearch = async () => {
+    try {
+      setIsLoading(true);
+
+      // Se não tem busca e filtro está em "all", carrega tudo
+      if (!searchQuery.trim() && statusFilter === 'all') {
+        const data = await goalService.getGoals({ userId: user?.id });
+        setGoals(data);
+        return;
+      }
+
+      // Caso contrário, usa o endpoint de busca
+      const data = await goalService.searchGoals({
+        q: searchQuery.trim() || undefined,
+        status: statusFilter as 'all' | 'completed' | 'pending'
+      });
+
+      setGoals(data);
+    } catch (err: any) {
+      console.error('Erro ao buscar goals:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // ✅ Handler para Enter no input
+  const handleSearchKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
   const handleLogout = () => {
     logout();
   };
-
-  // ==================== GOAL OPERATIONS ====================
 
   const handleAddGoal = () => {
     setSelectedGoal(null);
@@ -96,7 +140,7 @@ export default function TasksPage() {
         };
         await goalService.createGoal(createData);
       }
-      await loadGoals();
+      await handleSearch(); // ✅ Usar handleSearch em vez de loadGoals
       setGoalModalOpen(false);
     } catch (error) {
       console.error('Erro ao salvar objetivo:', error);
@@ -112,14 +156,12 @@ export default function TasksPage() {
     if (deleteTarget?.type === 'objetivo') {
       try {
         await goalService.deleteGoal(deleteTarget.id);
-        await loadGoals();
+        await handleSearch(); // ✅ Usar handleSearch em vez de loadGoals
       } catch (error) {
         console.error('Erro ao excluir objetivo:', error);
       }
     }
   };
-
-  // ==================== TASK OPERATIONS ====================
 
   const handleAddTask = (goalId: string) => {
     setCurrentGoalId(goalId);
@@ -158,7 +200,7 @@ export default function TasksPage() {
         };
         await taskService.createTask(createData);
       }
-      await loadGoals();
+      await handleSearch(); // ✅ Usar handleSearch em vez de loadGoals
       setTaskModalOpen(false);
     } catch (error) {
       console.error('Erro ao salvar tarefa:', error);
@@ -176,7 +218,7 @@ export default function TasksPage() {
         } else {
           await taskService.completeTask(taskId);
         }
-        await loadGoals();
+        await handleSearch(); // ✅ Usar handleSearch em vez de loadGoals
       }
     } catch (error) {
       console.error('Erro ao atualizar status da tarefa:', error);
@@ -192,7 +234,7 @@ export default function TasksPage() {
     if (deleteTarget?.type === 'tarefa') {
       try {
         await taskService.deleteTask(deleteTarget.id);
-        await loadGoals();
+        await handleSearch(); // ✅ Usar handleSearch em vez de loadGoals
       } catch (error) {
         console.error('Erro ao excluir tarefa:', error);
       }
@@ -208,8 +250,6 @@ export default function TasksPage() {
     setDeleteDialogOpen(false);
     setDeleteTarget(null);
   };
-
-  // ==================== RENDER ====================
 
   if (isLoading) {
     return (
@@ -243,6 +283,18 @@ export default function TasksPage() {
             <Plus className="h-5 w-5 mr-2" />
             Adicionar Objetivo
           </Button>
+        </div>
+
+        {/* Search Bar */}
+        <div className="mb-5">
+          <SearchBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            statusFilter={statusFilter}
+            onStatusChange={setStatusFilter}
+            onSearch={handleSearch}
+            onKeyPress={handleSearchKeyPress}
+          />
         </div>
 
         {/* Goals List */}
