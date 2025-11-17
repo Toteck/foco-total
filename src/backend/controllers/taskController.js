@@ -19,30 +19,48 @@ prisma.$connect()
  * baseado no status de suas tasks
  */
 async function updateGoalCompletionStatus(goalId) {
-  if (!goalId) return; // Se não tem goalId, não faz nada
+  // Se goalId não for fornecido, sair
+  if (!goalId) return;
 
-  // Buscar todas as tasks do goal
-  const tasks = await prisma.task.findMany({
-    where: { goalId },
-    select: { status: true }
+  // Buscar goal com suas tasks
+  const goal = await prisma.goal.findUnique({
+    where: { id: goalId },
+    select: {
+      target: true,
+      tasks: { select: { status: true } }
+    }
   });
 
-  // Se não tem tasks, o goal não pode estar completo
+  // Se goal não existir, sair
+  if (!goal) return;
+
+  // Calcular progresso
+  const { tasks, target } = goal;
+
+  // Se não houver tasks, marcar como não completado e progresso 0
   if (tasks.length === 0) {
     await prisma.goal.update({
       where: { id: goalId },
-      data: { completed: false }
+      data: { current: 0, completed: false }
     });
     return;
   }
 
-  // Verificar se TODAS as tasks estão COMPLETED
-  const allCompleted = tasks.every(task => task.status === 'COMPLETED');
+  // Contar tasks completadas
+  const completedCount = tasks.filter(t => t.status === 'COMPLETED').length;
+  // Todas completas?
+  const allCompleted = completedCount === tasks.length;
+  // Atingiu target? (se target > 0)
+  const metaTarget = target === 0 || completedCount >= target;
+  // Goal completo = todas completas E atingiu target
+  const isCompleted = allCompleted && metaTarget;
 
-  // Atualizar o goal
   await prisma.goal.update({
     where: { id: goalId },
-    data: { completed: allCompleted }
+    data: {
+      current: completedCount,
+      completed: isCompleted
+    }
   });
 }
 
