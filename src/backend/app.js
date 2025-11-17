@@ -50,14 +50,42 @@ app.use(helmet({
   crossOriginEmbedderPolicy: false,
 }));
 
-// Configuração de CORS
+
+// Configuração de CORS melhorada
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://foco-total-d1noqa2l0-totecks-projects.vercel.app',
+  process.env.FRONTEND_URL
+].filter(Boolean); // Remove valores undefined
+
 const corsOptions = {
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: function (origin, callback) {
+    // Permite requisições sem origin (como Postman, curl)
+    if (!origin) return callback(null, true);
+
+    // Remove barra final se existir
+    const normalizedOrigin = origin.endsWith('/') ? origin.slice(0, -1) : origin;
+
+    // Verifica se a origem está permitida
+    const isAllowed = allowedOrigins.some(allowed => {
+      const normalizedAllowed = allowed.endsWith('/') ? allowed.slice(0, -1) : allowed;
+      return normalizedAllowed === normalizedOrigin;
+    });
+
+    if (isAllowed) {
+      callback(null, true);
+    } else {
+      console.log('❌ Origem bloqueada:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   optionsSuccessStatus: 200,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 };
+
+console.log('🌐 Origens permitidas:', allowedOrigins);
 
 // Middlewares
 app.use(cors(corsOptions));
