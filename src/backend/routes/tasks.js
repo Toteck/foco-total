@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 const asyncHandler = require('../middlewares/asyncHandler');
 const { protect } = require('../middlewares/authMiddleware');
+const validate = require('../middlewares/validate');
+const { createTaskSchema, updateTaskSchema } = require('../validations/taskSchemas');
+const { createLimiter } = require('../middlewares/rateLimiter');
 const {
   getTasks,
   getTaskById,
@@ -20,10 +23,10 @@ router.get('/', asyncHandler(getTasks));
 router.get('/:id', asyncHandler(getTaskById));
 
 // POST /tasks - Criar nova tarefa
-router.post('/', asyncHandler(createTask));
+router.post('/', createLimiter, validate(createTaskSchema), asyncHandler(createTask));
 
 // PATCH /tasks/:id - Atualizar tarefa existente
-router.patch('/:id', asyncHandler(updateTask));
+router.patch('/:id', validate(updateTaskSchema), asyncHandler(updateTask));
 
 // DELETE /tasks/:id - Excluir tarefa
 router.delete('/:id', asyncHandler(deleteTask));

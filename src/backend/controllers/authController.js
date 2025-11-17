@@ -76,4 +76,12 @@ const login = asyncHandler(async (req, res) => {
     user: { id: user.id, name: user.name, email: user.email },
   });
 });
-module.exports = { register, login };
+
+// Logout de usuário
+const logout = asyncHandler(async (req, res) => {
+  res.status(200).json({
+    message: 'Logout realizado com sucesso!',
+  });
+});
+
+module.exports = { register, login, logout };
