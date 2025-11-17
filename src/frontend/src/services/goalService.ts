@@ -17,6 +17,27 @@ export const goalService = {
 
         return api.get<GoalWithRelations[]>('/goals', params);
     },
+    /**
+     * Buscar e filtrar metas por título e status
+     */
+    searchGoals: async (filters?: {
+        q?: string;
+        status?: 'all' | 'completed' | 'pending';
+    }): Promise<GoalWithRelations[]> => {
+        const params: Record<string, string> = {};
+
+        // Adicionar query de busca (se fornecida)
+        if (filters?.q && filters.q.trim() !== '') {
+            params.q = filters.q.trim();
+        }
+
+        // Adicionar filtro de status (se fornecido e diferente de 'all')
+        if (filters?.status && filters.status !== 'all') {
+            params.status = filters.status;
+        }
+
+        return api.get<GoalWithRelations[]>('/goals/search', params);
+    },
 
     /**
      * Buscar meta específica por ID
@@ -52,18 +73,4 @@ export const goalService = {
     getGoalTasks: async (goalId: string): Promise<TaskWithRelations[]> => {
         return api.get<TaskWithRelations[]>(`/goals/${goalId}/tasks`);
     },
-
-    /**
-     * Marcar meta como completa
-     */
-    completeGoal: async (id: string): Promise<GoalWithRelations> => {
-        return api.patch<GoalWithRelations>(`/goals/${id}`, { completed: true });
-    },
-
-    /**
-     * Marcar meta como incompleta
-     */
-    uncompleteGoal: async (id: string): Promise<GoalWithRelations> => {
-        return api.patch<GoalWithRelations>(`/goals/${id}`, { completed: false });
-    },
-};
+}
