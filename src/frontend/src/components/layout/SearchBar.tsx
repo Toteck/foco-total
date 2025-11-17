@@ -7,12 +7,15 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { Button } from "../ui/button";
 
 interface SearchBarProps {
     searchQuery: string;
     onSearchChange: (query: string) => void;
     statusFilter: string;
     onStatusChange: (status: string) => void;
+    onSearch?: () => void; // Callback para buscar manualmente
+    onKeyPress?: (e: React.KeyboardEvent) => void; // Handler para teclas
 }
 
 export function SearchBar({
@@ -20,12 +23,15 @@ export function SearchBar({
     onSearchChange,
     statusFilter,
     onStatusChange,
+    onSearch
 }: SearchBarProps) {
     return (
         <div className="flex flex-col md:flex-row gap-3 w-full mb-5">
             {/* Search Input */}
             <div className="relative w-full md:w-[60%] lg:w-[65%]">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-placeholder" />
+                <Button onClick={onSearch} variant="ghost" className="absolute h-full px-3.5 cursor-pointer hover:bg-[var(--color-bg-light)] rounded-l-lg">
+                    <Search className=" h-5 w-5 text-[var(--color-placeholder)] hover:bg-[var(--color-bg-light)]" />
+                </Button>
                 <Input
                     type="text"
                     placeholder="Buscar objetivos..."
@@ -106,9 +112,8 @@ export function SearchBar({
                             </div>
                         </SelectItem>
 
-
                         <SelectItem
-                            value="in-progress"
+                            value="pending"
                             className="cursor-pointer 
                        rounded-md 
                        hover:bg-[#E8F5F1] 
