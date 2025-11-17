@@ -8,14 +8,16 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Eye, EyeOff, AlertCircle, CheckCircle, X, Check } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { 
-  validateName, 
-  validateEmail, 
-  validatePassword, 
+import {
+  validateName,
+  validateEmail,
+  validatePassword,
   validatePasswordMatch,
   sanitizeNameInput,
-  formatName 
+  formatName
 } from '@/lib/validations';
+import { register } from '@/services/authService';
+import Image from 'next/image';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -42,19 +44,19 @@ export default function RegisterPage() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    
+
     let processedValue = value;
-    
+
     // Sanitiza input de nome (remove números e caracteres especiais)
     if (name === 'name') {
       processedValue = sanitizeNameInput(value);
     }
-    
+
     setFormData(prev => ({
       ...prev,
       [name]: processedValue,
     }));
-    
+
     // Limpa erro ao digitar
     if (errors[name as keyof typeof errors]) {
       setErrors(prev => ({ ...prev, [name]: undefined }));
@@ -63,24 +65,24 @@ export default function RegisterPage() {
 
   const validateForm = (): boolean => {
     const newErrors: typeof errors = {};
-    
+
     // Validar nome
     const nameValidation = validateName(formData.name);
     if (!nameValidation.isValid) {
       newErrors.name = nameValidation.error;
     }
-    
+
     // Validar email
     const emailValidation = validateEmail(formData.email);
     if (!emailValidation.isValid) {
       newErrors.email = emailValidation.error;
     }
-    
+
     // Validar senha
     if (!passwordValidation.isValid) {
       newErrors.password = 'A senha não atende aos requisitos de segurança';
     }
-    
+
     // Validar confirmação de senha
     const passwordMatchValidation = validatePasswordMatch(
       formData.password,
@@ -89,7 +91,7 @@ export default function RegisterPage() {
     if (!passwordMatchValidation.isValid) {
       newErrors.confirmPassword = passwordMatchValidation.error;
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -97,41 +99,29 @@ export default function RegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
-    
+
     // Validar formulário
     if (!validateForm()) {
       return;
     }
-    
+
     setIsLoading(true);
-    
+
     try {
-      const response = await fetch('/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formatName(formData.name), // Formata nome antes de enviar
-          email: formData.email.trim().toLowerCase(),
-          password: formData.password,
-        }),
+      // Usando o authService em vez de fetch direto
+      const response = await register({
+        name: formatName(formData.name),
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Erro ao criar conta');
-      }
-
-      // Mostrar mensagem de sucesso
       setSuccess(true);
 
       // Redirecionar após 2 segundos
       setTimeout(() => {
-        router.push('/login');
+        router.push('/tasks');
       }, 2000);
-      
+
     } catch (err: any) {
       setErrors({ general: err.message || 'Erro ao conectar com o servidor' });
     } finally {
@@ -156,8 +146,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
-      <Card className="w-full max-w-sm shadow-sm border-none">
+    <div className="min-h-screen flex flex-col gap-4 items-center justify-center bg-gray-50 p-4" style={{ background: 'linear-gradient(45deg, #C4375F, #8B4968, #5A5A70, #3D6B6E, #2A7A6C)' }}>
+      <Card className="bg-[var(--color-bg-card)] w-full max-w-sm shadow-sm border-none">
         <CardHeader className="space-y-1 pb-2 pt-4">
           <div className="flex justify-center mb-1">
             <div className="w-12 h-12 bg-teal-900 rounded-2xl flex items-center justify-center">
@@ -199,9 +189,8 @@ export default function RegisterPage() {
                 placeholder="Seu nome"
                 value={formData.name}
                 onChange={handleChange}
-                className={`h-10 rounded-lg text-sm ${
-                  errors.name ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
-                }`}
+                className={`h-10 rounded-lg text-sm ${errors.name ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
+                  }`}
                 required
               />
               {errors.name && (
@@ -220,16 +209,15 @@ export default function RegisterPage() {
                 placeholder="seu@email.com"
                 value={formData.email}
                 onChange={handleChange}
-                className={`h-10 rounded-lg text-sm ${
-                  errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
-                }`}
+                className={`h-10 rounded-lg text-sm ${errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
+                  }`}
                 required
               />
               {errors.email && (
                 <p className="text-xs text-red-600 mt-1">{errors.email}</p>
               )}
             </div>
-            
+
             <div className="space-y-1">
               <Label htmlFor="password" className="text-xs font-medium text-gray-900">
                 Senha
@@ -243,9 +231,8 @@ export default function RegisterPage() {
                   value={formData.password}
                   onChange={handleChange}
                   onFocus={() => setPasswordFocused(true)}
-                  className={`h-10 rounded-lg pr-10 text-sm ${
-                    errors.password ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`h-10 rounded-lg pr-10 text-sm ${errors.password ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
+                    }`}
                   required
                 />
                 <button
@@ -260,17 +247,17 @@ export default function RegisterPage() {
                   )}
                 </button>
               </div>
-              
+
               {/* Indicador de força da senha */}
               {formData.password && (
                 <div className="space-y-1 mt-2">
                   <div className="flex items-center gap-2">
                     <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
-                      <div 
+                      <div
                         className={`h-full transition-all ${getStrengthColor()}`}
-                        style={{ 
-                          width: passwordValidation.isValid ? '100%' : 
-                                 passwordValidation.errors.length <= 2 ? '66%' : '33%' 
+                        style={{
+                          width: passwordValidation.isValid ? '100%' :
+                            passwordValidation.errors.length <= 2 ? '66%' : '33%'
                         }}
                       />
                     </div>
@@ -278,7 +265,7 @@ export default function RegisterPage() {
                   </div>
                 </div>
               )}
-              
+
               {/* Requisitos da senha */}
               {(passwordFocused || formData.password) && (
                 <div className="mt-2 p-2 bg-gray-50 rounded-lg space-y-1">
@@ -303,7 +290,7 @@ export default function RegisterPage() {
                   ))}
                 </div>
               )}
-              
+
               {errors.password && (
                 <p className="text-xs text-red-600 mt-1">{errors.password}</p>
               )}
@@ -321,9 +308,8 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  className={`h-10 rounded-lg pr-10 text-sm ${
-                    errors.confirmPassword ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`h-10 rounded-lg pr-10 text-sm ${errors.confirmPassword ? 'border-red-500 focus:border-red-500' : 'border-gray-300'
+                    }`}
                   required
                 />
                 <button
@@ -343,7 +329,7 @@ export default function RegisterPage() {
               )}
             </div>
 
-            <Button 
+            <Button
               type="submit"
               className="w-full h-10 bg-teal-900 hover:bg-teal-800 text-white rounded-lg font-medium text-sm"
               disabled={isLoading || success}
@@ -359,6 +345,12 @@ export default function RegisterPage() {
           </form>
         </CardContent>
       </Card>
+
+      <div className="">
+        <div className="flex items-center gap-2">
+          <Image src={"./logo-grupoboticario.svg"} alt='logo grupo boticário' width={100} height={100}></Image>
+        </div>
+      </div>
     </div>
   );
 }

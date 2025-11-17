@@ -9,6 +9,7 @@
   --color-accent: #E4B74E;
   /* Tons neutros */
   --color-bg-light: #F5F5F5;
+  --color-bg-lighter: #FAFAFA;
   --color-bg-card: #FFFFFF;
   --color-border: #E0E0E0;
   --color-text: #333333;
@@ -82,4 +83,3 @@ small,
   font-size: 0.875rem;
   color: var(--color-text-muted);
 }
-

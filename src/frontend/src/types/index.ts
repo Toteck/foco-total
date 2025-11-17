@@ -82,7 +82,7 @@ export interface UpdateGoalDTO {
     target?: number;
     current?: number;
     deadline?: string | null;
-    completed?: boolean;
+
 }
 
 // Filtros
@@ -94,6 +94,12 @@ export interface TaskFilters {
 
 export interface GoalFilters {
     userId?: string;
+}
+
+// Filtros para busca de goals
+export interface GoalSearchFilters {
+    q?: string; // Query de busca (título)
+    status?: 'all' | 'completed' | 'pending'; // Status do goal
 }
 
 // Erro da API
